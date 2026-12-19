@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Sổ tay Văn học 12 ôn thi cuối kì: Trọng tâm, Mở rộng và Đối chiếu sự khác nhau.">
+<title>Sổ Tay Văn Học 12 — Ôn Thi Cuối Kì</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080d19;
+  --card:rgba(17,25,43,.84);
+  --card-2:rgba(22,33,56,.76);
+  --inner:rgba(11,18,34,.66);
+  --tx:#edf3ff;
+  --tx-soft:#d2dcf0;
+  --mu:#97a7c6;
+  --bd:rgba(148,169,208,.18);
+  --bd-strong:rgba(148,169,208,.3);
+  --ac:#8b7cff;
+  --ac-2:#38bdf8;
+  --acb:rgba(139,124,255,.14);
+  --cyan-bg:rgba(56,189,248,.13);
+  --cyan-tx:#7dd3fc;
+  --ok:#35d69a;
+  --okb:rgba(53,214,154,.13);
+  --ok-bd:rgba(53,214,154,.35);
+  --no:#ff7188;
+  --nob:rgba(255,113,136,.13);
+  --no-bd:rgba(255,113,136,.35);
+  --warn:#f6c85f;
+  --warnb:rgba(246,200,95,.14);
+  --shadow:0 18px 50px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(104,83,255,.20),transparent 40%),
+    radial-gradient(ellipse at 92% 14%,rgba(0,194,255,.13),transparent 36%),
+    linear-gradient(145deg,#080d19 0%,#0b1222 52%,#0a1020 100%);
+  color:var(--tx);
+  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 82%);
+  -webkit-mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+
+/* Reading progress bar */
+#read-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0%;
+  z-index:1100;
+  background:linear-gradient(90deg,#38bdf8,#8b7cff,#a78bfa);
+  transition:width .12s linear;
+}
+
+/* ===== DAY / NIGHT SWITCH (fixed upper-left, matching Aurora theme) ===== */
+.theme-switch{
+  position:fixed;
+  left:16px;
+  top:14px;
+  z-index:1000;
+  width:108px;
+  height:44px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  box-shadow:0 7px 22px rgba(0,0,0,.24);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s ease;
+}
+.theme-switch:hover{transform:translateY(-1px) scale(1.025)}
+.theme-track{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  height:100%;
+  padding:4px 8px;
+  border-radius:999px;
+  overflow:hidden;
+  border:2px solid rgba(95,190,255,.85);
+  background:linear-gradient(100deg,#8de8ff 0%,#d6f8ff 100%);
+  box-shadow:inset 0 2px 7px rgba(255,255,255,.75),0 0 0 3px rgba(35,164,235,.12);
+  transition:background .35s,border-color .35s;
+}
+.theme-sky,.theme-night{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:30px;
+  border-radius:50%;
+  transition:opacity .3s;
+}
+.theme-sky{background:#12a9ed;color:#fff}
+.theme-sun{width:15px;height:15px;border-radius:50%;background:#fff35c;box-shadow:0 0 0 4px rgba(255,243,92,.2),0 0 10px #fff35c}
+.theme-night{background:#073f62;color:#d7f5ff}
+.theme-moon{font-size:20px;line-height:1;color:#dfff39;transform:rotate(-20deg)}
+.theme-knob{
+  position:absolute;
+  left:4px;
+  top:4px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#fff,#eaf7ff);
+  color:#f0b900;
+  box-shadow:0 3px 8px rgba(0,42,83,.25);
+  transition:transform .36s cubic-bezier(.2,.8,.2,1),background .35s,color .35s;
+}
+.knob-sun,.knob-moon{position:absolute;font-size:17px;transition:opacity .2s,transform .3s}
+.knob-moon{opacity:0;transform:rotate(-35deg) scale(.6)}
+html[data-theme="dark"] .theme-track{background:linear-gradient(100deg,#082c4a,#075078);border-color:#087db2}
+html[data-theme="dark"] .theme-sky{opacity:.52}
+html[data-theme="dark"] .theme-night{opacity:1}
+html[data-theme="dark"] .theme-knob{transform:translateX(64px);background:linear-gradient(145deg,#e3f5ff,#8bcfff);color:#075078}
+html[data-theme="dark"] .knob-sun{opacity:0;transform:scale(.5)}
+html[data-theme="dark"] .knob-moon{opacity:1;transform:rotate(0) scale(1)}
+html[data-theme="light"] .theme-knob{transform:translateX(0)}
+html[data-theme="light"] .knob-sun{opacity:1}
+html[data-theme="light"] .knob-moon{opacity:0}
+
+/* ===== LIGHT THEME OVERRIDES ===== */
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f6ff;
+  --card:rgba(255,255,255,.94);
+  --card-2:rgba(246,249,255,.96);
+  --inner:#f4f7fe;
+  --tx:#172338;
+  --tx-soft:#2c3d59;
+  --mu:#5f6f8a;
+  --bd:#d7e1f1;
+  --bd-strong:#bccae3;
+  --ac:#5368df;
+  --ac-2:#0284c7;
+  --acb:#ebefff;
+  --cyan-bg:#e5f5ff;
+  --cyan-tx:#0369a1;
+  --ok:#147d53;
+  --okb:#e1f9ee;
+  --ok-bd:#9ee3c4;
+  --no:#c43451;
+  --nob:#ffe8ed;
+  --no-bd:#f6b3c2;
+  --warn:#b45309;
+  --warnb:#fef3c7;
+  --shadow:0 14px 36px rgba(44,72,120,.09);
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(100,130,255,.14),transparent 40%),
+    radial-gradient(ellipse at 92% 14%,rgba(0,174,220,.11),transparent 36%),
+    linear-gradient(145deg,#f7f9ff 0%,#edf3fc 52%,#f8fbff 100%);
+}
+html[data-theme="light"] body::before{
+  opacity:.4;
+  background-image:
+    linear-gradient(rgba(67,92,140,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(67,92,140,.045) 1px,transparent 1px);
+}
+html[data-theme="light"] .brand-title{
+  background:linear-gradient(100deg,#1e3264 10%,#545ec9 56%,#0d84b8 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+html[data-theme="light"] .card{
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,249,255,.98));
+  box-shadow:var(--shadow),inset 0 1px #fff;
+}
+html[data-theme="light"] .main-tabs{
+  background:rgba(255,255,255,.86);
+  border-color:#d3def0;
+  box-shadow:0 8px 24px rgba(44,72,120,.08);
+}
+html[data-theme="light"] .main-tab{color:#4d5d7a}
+html[data-theme="light"] .main-tab:hover{color:#1b2a47}
+html[data-theme="light"] .main-tab.active{color:#fff}
+html[data-theme="light"] .topic-pill,
+html[data-theme="light"] .mini-pill{
+  background:rgba(255,255,255,.9);
+  color:#3b4d6d;
+  border-color:#d4dfef;
+}
+html[data-theme="light"] .topic-pill.active{
+  background:#e7f4ff;
+  border-color:#38a5e8;
+  color:#0369a1;
+  box-shadow:0 4px 14px rgba(14,165,233,.14);
+}
+html[data-theme="light"] .mini-pill.active{
+  background:linear-gradient(110deg,#5b67e8,#2a9be8);
+  color:#fff;
+  border-color:transparent;
+}
+html[data-theme="light"] .item-box{
+  background:#f8faff;
+  border-color:#dce5f4;
+}
+html[data-theme="light"] .item-box:hover{border-color:#b8c9e8}
+html[data-theme="light"] .item-box.open{
+  background:#ffffff;
+  border-color:#93a8f4;
+  box-shadow:0 8px 24px rgba(83,104,223,.09);
+}
+html[data-theme="light"] .chevron-btn{
+  background:#eef2ff;
+  border-color:#d4dcff;
+  color:#4555b5;
+}
+html[data-theme="light"] .item-box.open .chevron-btn{
+  background:#5368df;
+  border-color:#5368df;
+  color:#fff;
+}
+html[data-theme="light"] .detail-panel{
+  border-top-color:#e2e8f5;
+  background:#f5f8ff;
+}
+html[data-theme="light"] .compare-col{
+  background:#f8faff;
+  border-color:#dce5f4;
+}
+html[data-theme="light"] .toggle-all-btn{
+  background:rgba(255,255,255,.9);
+  color:#38496a;
+  border-color:#d4dfef;
+}
+html[data-theme="light"] #btn-top{
+  background:rgba(255,255,255,.92);
+  color:#243554;
+  border-color:#cfdcf0;
+}
+
+/* ===== LAYOUT ===== */
+main{
+  max-width:1040px;
+  margin:0 auto;
+  padding:26px 20px 88px;
+}
+
+/* Header */
+.app-header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  margin-bottom:22px;
+  padding-top:8px;
+}
+.brand-row{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand-icon{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(139,124,255,.26));
+  border:1px solid rgba(125,211,252,.35);
+  color:#7dd3fc;
+  box-shadow:0 8px 22px rgba(56,189,248,.16);
+  flex:none;
+}
+html[data-theme="light"] .brand-icon{
+  background:linear-gradient(135deg,#e4f4ff,#ecebff);
+  border-color:#bde0fa;
+  color:#0284c7;
+}
+.brand-title{
+  margin:0;
+  font-size:clamp(1.6rem,3.6vw,2.25rem);
+  font-weight:800;
+  letter-spacing:-.035em;
+  line-height:1.15;
+  background:linear-gradient(100deg,#ffffff 8%,#b9b0ff 54%,#72dcff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.brand-sub-row{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.brand-sub{
+  margin:0;
+  color:var(--mu);
+  font-size:.94rem;
+  font-weight:500;
+}
+.grade-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 10px;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  background:var(--cyan-bg);
+  color:var(--cyan-tx);
+  border:1px solid rgba(56,189,248,.28);
+}
+
+/* Main 3-tab segmented pill bar */
+.main-tabs-wrap{
+  display:flex;
+  justify-content:center;
+  margin-bottom:18px;
+}
+.main-tabs{
+  display:inline-flex;
+  gap:6px;
+  padding:5px;
+  border-radius:999px;
+  background:rgba(15,23,42,.72);
+  border:1px solid var(--bd);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 10px 28px rgba(0,0,0,.22);
+  max-width:100%;
+  overflow-x:auto;
+}
+.main-tab{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--mu);
+  font:inherit;
+  font-size:.93rem;
+  font-weight:650;
+  padding:9px 22px;
+  border-radius:999px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:color .2s,background .2s,box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.main-tab:hover{color:var(--tx)}
+.main-tab.active{
+  background:linear-gradient(105deg,#22c6e8 0%,#6366f1 100%);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(79,115,245,.34);
+}
+
+/* Topic filter bar (Tab 1) */
+.topic-bar{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+.topic-pill{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 15px;
+  border-radius:999px;
+  border:1px solid var(--bd);
+  background:rgba(19,29,51,.68);
+  color:var(--mu);
+  font:inherit;
+  font-size:.87rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .18s,background .18s,color .18s,box-shadow .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.topic-pill:hover{border-color:var(--bd-strong);color:var(--tx)}
+.topic-pill .dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.55;
+}
+.topic-pill.active{
+  background:rgba(56,189,248,.14);
+  border-color:rgba(56,189,248,.58);
+  color:#8be0ff;
+  box-shadow:0 4px 16px rgba(56,189,248,.16);
+}
+.topic-pill.active .dot{opacity:1;box-shadow:0 0 8px currentColor}
+
+/* Section header + expand-all button */
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:4px 0 14px;
+}
+.section-title-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.section-title{
+  margin:0;
+  font-size:1.12rem;
+  font-weight:750;
+  letter-spacing:-.015em;
+}
+.section-chip{
+  font-size:.76rem;
+  font-weight:650;
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--acb);
+  color:#b6acff;
+  border:1px solid rgba(139,124,255,.3);
+}
+html[data-theme="light"] .section-chip{color:#4959c2;border-color:#cbd3ff}
+.toggle-all-btn{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:10px;
+  border:1px solid var(--bd);
+  background:rgba(255,255,255,.045);
+  color:var(--tx-soft);
+  font:inherit;
+  font-size:.82rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .18s,background .18s,color .18s;
+}
+.toggle-all-btn:hover{border-color:var(--ac);color:var(--tx)}
+
+/* Glass cards */
+.cards-stack{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.card-grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.card{
+  background:linear-gradient(145deg,rgba(21,31,53,.88),rgba(13,21,38,.88));
+  border:1px solid var(--bd);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  animation:fadeUp .3s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.card-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.card-title{
+  margin:0;
+  font-size:1.06rem;
+  font-weight:750;
+  letter-spacing:-.01em;
+}
+.card-tag{
+  font-size:.74rem;
+  font-weight:650;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--cyan-bg);
+  color:var(--cyan-tx);
+  border:1px solid rgba(56,189,248,.24);
+}
+
+/* Expandable item box: concise outside + chevron button for full details */
+.item-list{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.item-box{
+  border:1px solid var(--bd);
+  border-radius:14px;
+  background:var(--inner);
+  overflow:hidden;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.item-box:hover{border-color:var(--bd-strong)}
+.item-box.open{
+  border-color:rgba(139,124,255,.48);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.item-summary{
+  width:100%;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 15px;
+  background:transparent;
+  border:0;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.item-main{
+  flex:1;
+  min-width:0;
+}
+.item-title-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.item-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  background:var(--acb);
+  color:#b6acff;
+  font-size:.82rem;
+  font-weight:700;
+  flex:none;
+}
+html[data-theme="light"] .item-icon{color:#4d5cc7}
+.item-title{
+  font-weight:700;
+  font-size:.97rem;
+  color:var(--tx);
+}
+.item-subtitle{
+  font-size:.82rem;
+  color:var(--cyan-tx);
+  font-weight:600;
+}
+.item-brief{
+  margin:0;
+  font-size:.9rem;
+  color:var(--tx-soft);
+  line-height:1.55;
+}
+.brief-kv{
+  display:grid;
+  grid-template-columns:112px 1fr;
+  gap:6px 12px;
+  margin-top:8px;
+  font-size:.89rem;
+}
+.brief-k{
+  font-weight:700;
+  color:var(--tx);
+}
+.brief-v{
+  color:var(--tx-soft);
+}
+
+/* Chevron button */
+.chevron-btn{
+  flex:none;
+  width:34px;
+  height:34px;
+  margin-top:1px;
+  border-radius:10px;
+  border:1px solid var(--bd-strong);
+  background:rgba(139,124,255,.12);
+  color:#c4bcff;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s;
+}
+.chevron-btn svg{
+  width:18px;
+  height:18px;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1);
+}
+.item-box.open .chevron-btn{
+  background:linear-gradient(120deg,#7765f7,#38bdf8);
+  border-color:transparent;
+  color:#fff;
+}
+.item-box.open .chevron-btn svg{
+  transform:rotate(90deg);
+}
+
+/* Full detail panel (revealed when chevron clicked) */
+.detail-panel{
+  display:none;
+  padding:14px 16px 16px;
+  border-top:1px solid var(--bd);
+  background:rgba(8,14,28,.55);
+  animation:slideDown .22s ease both;
+}
+.item-box.open .detail-panel{
+  display:block;
+}
+@keyframes slideDown{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.detail-block{
+  margin-bottom:10px;
+}
+.detail-block:last-child{margin-bottom:0}
+.detail-label{
+  display:inline-block;
+  font-size:.77rem;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--cyan-tx);
+  margin-bottom:4px;
+}
+.detail-label.nt{color:#a78bfa}
+.detail-label.nd{color:#35d69a}
+.detail-label.warn{color:var(--warn)}
+html[data-theme="light"] .detail-label.nt{color:#6d28d9}
+html[data-theme="light"] .detail-label.nd{color:#15803d}
+.detail-text{
+  margin:0;
+  font-size:.92rem;
+  color:var(--tx);
+  line-height:1.64;
+}
+.detail-list{
+  margin:4px 0 0;
+  padding-left:18px;
+  font-size:.92rem;
+  color:var(--tx);
+  line-height:1.62;
+}
+.detail-list li{margin-bottom:5px}
+.detail-list li:last-child{margin-bottom:0}
+
+/* Sai / Đúng inline badges */
+.ex-stack{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-top:8px;
+}
+.ex-row{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:.89rem;
+  line-height:1.5;
+}
+.badge-sai,.badge-dung,.badge-note{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 8px;
+  border-radius:7px;
+  font-size:.75rem;
+  font-weight:750;
+  margin-top:1px;
+}
+.badge-sai{
+  background:var(--nob);
+  color:var(--no);
+  border:1px solid var(--no-bd);
+}
+.badge-dung{
+  background:var(--okb);
+  color:var(--ok);
+  border:1px solid var(--ok-bd);
+}
+.badge-note{
+  background:var(--warnb);
+  color:var(--warn);
+  border:1px solid rgba(246,200,95,.34);
+}
+.ex-text{color:var(--tx-soft)}
+.ex-text strong{color:var(--tx)}
+
+/* Mini-pills for Điểm nhìn trần thuật */
+.mini-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:14px;
+}
+.mini-pill{
+  appearance:none;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--bd);
+  background:rgba(255,255,255,.04);
+  color:var(--mu);
+  font:inherit;
+  font-size:.83rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .16s,border-color .16s,color .16s;
+  -webkit-tap-highlight-color:transparent;
+}
+.mini-pill:hover{border-color:var(--bd-strong);color:var(--tx)}
+.mini-pill.active{
+  background:linear-gradient(110deg,#38bdf8,#6366f1);
+  border-color:transparent;
+  color:#fff;
+  box-shadow:0 4px 14px rgba(56,189,248,.22);
+}
+
+/* Comparison cards (Tab 3) */
+.compare-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:6px;
+}
+.compare-col{
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:12px 13px;
+  background:rgba(15,24,44,.52);
+}
+.compare-col-title{
+  font-size:.9rem;
+  font-weight:750;
+  color:var(--tx);
+  margin:0 0 6px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.compare-col p{
+  margin:0;
+  font-size:.87rem;
+  color:var(--tx-soft);
+  line-height:1.52;
+}
+.compare-ex{
+  margin-top:7px;
+  padding:6px 9px;
+  border-radius:8px;
+  background:rgba(148,169,208,.09);
+  font-size:.82rem;
+  color:var(--mu);
+}
+.compare-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:6px;
+  font-size:.89rem;
+}
+.compare-table th,
+.compare-table td{
+  padding:10px 11px;
+  border-bottom:1px solid var(--bd);
+  text-align:left;
+  vertical-align:top;
+}
+.compare-table th{
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:.035em;
+  color:var(--cyan-tx);
+  background:rgba(56,189,248,.07);
+}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table td:first-child{
+  font-weight:700;
+  color:var(--tx);
+  width:20%;
+}
+
+/* Back to top button */
+#btn-top{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  z-index:900;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  border:1px solid var(--bd-strong);
+  background:rgba(17,25,43,.88);
+  color:var(--tx);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:opacity .2s,transform .2s,border-color .2s;
+}
+#btn-top.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+#btn-top:hover{border-color:var(--ac)}
+
+.hidden{display:none!important}
+
+/* Responsive */
+@media(max-width:760px){
+  .card-grid-2,.compare-grid{grid-template-columns:1fr}
+  .brief-kv{grid-template-columns:1fr;gap:3px}
+  .compare-table th,.compare-table td{padding:8px 8px;font-size:.85rem}
+}
+@media(max-width:560px){
+  .theme-switch{left:10px;top:10px;transform:scale(.88);transform-origin:top left}
+  main{padding:64px 13px 72px}
+  .card{padding:15px;border-radius:16px}
+  .main-tab{padding:8px 14px;font-size:.86rem}
+  .item-summary{padding:12px 12px;gap:10px}
+  .detail-panel{padding:12px 13px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* Bold keyword emphasis across summaries & detailed explanations */
+.item-brief strong,
+.brief-v strong,
+.detail-text strong,
+.detail-list strong,
+.compare-col p strong,
+.compare-table td strong{
+  color:var(--tx);
+  font-weight:700;
+}
+html[data-theme="dark"] .detail-text strong,
+html[data-theme="dark"] .detail-list strong,
+html[data-theme="dark"] .item-brief strong,
+html[data-theme="dark"] .brief-v strong{
+  color:#ffffff;
+}
+</style>
+</head>
+<body>
+<div id="read-progress" aria-hidden="true"></div>
+
+<button id="theme-toggle" class="theme-switch" type="button" aria-label="Chuyển giao diện Sáng / Tối" title="Chuyển chế độ Sáng / Tối">
+  <span class="theme-track">
+    <span class="theme-sky"><span class="theme-sun"></span></span>
+    <span class="theme-night"><span class="theme-moon">☾</span></span>
+    <span class="theme-knob">
+      <span class="knob-sun">☀</span>
+      <span class="knob-moon">☾</span>
+    </span>
+  </span>
+</button>
+
+<main>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+      </div>
+      <h1 class="brand-title">Sổ Tay Văn Học 12</h1>
+    </div>
+    <div class="brand-sub-row">
+      <p class="brand-sub">Ôn Thi Cuối Kì</p>
+      <span class="grade-badge">Ngữ Văn 12</span>
+    </div>
+  </header>
+
+  <!-- 3 Main Tabs -->
+  <nav class="main-tabs-wrap" aria-label="Phân mục chính">
+    <div class="main-tabs" role="tablist">
+      <button class="main-tab active" type="button" role="tab" aria-selected="true" data-tab="trong-tam">1. Trọng tâm</button>
+      <button class="main-tab" type="button" role="tab" aria-selected="false" data-tab="mo-rong">2. Mở rộng</button>
+      <button class="main-tab" type="button" role="tab" aria-selected="false" data-tab="khac-nhau">3. Sự khác nhau</button>
+    </div>
+  </nav>
+
+  <!-- Topic filter chips (only visible in Tab 1) -->
+  <div id="topic-bar" class="topic-bar" role="tablist" aria-label="Chủ đề trọng tâm">
+    <button class="topic-pill active" type="button" role="tab" aria-selected="true" data-topic="ngoi-ke"><span class="dot"></span>Ngôi kể &amp; Điểm nhìn</button>
+    <button class="topic-pill" type="button" role="tab" aria-selected="false" data-topic="loi-logic"><span class="dot"></span>Lỗi logic &amp; Mơ hồ</button>
+    <button class="topic-pill" type="button" role="tab" aria-selected="false" data-topic="noi-mia"><span class="dot"></span>Nói mỉa &amp; Nghịch ngữ</button>
+    <button class="topic-pill" type="button" role="tab" aria-selected="false" data-topic="ki-ao"><span class="dot"></span>Yếu tố kì ảo</button>
+  </div>
+
+  <!-- Dynamic Content Container -->
+  <section id="app-content" aria-live="polite"></section>
+</main>
+
+<button id="btn-top" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"></path>
+  </svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  const CHEVRON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>';
+
+  const VIEWPOINTS = [
+    {
+      id: "vp-1-hantri",
+      label: "Ngôi thứ nhất (hạn tri)",
+      title: "Điểm nhìn: Ngôi thứ nhất (hạn tri)",
+      briefSign: "Gắn với <strong>nhân vật xưng \"tôi\"</strong>; phản ánh trong phạm vi những gì nhân vật \"tôi\" <strong>trực tiếp nhìn thấy, nghe thấy, trải nghiệm hoặc suy đoán</strong>.",
+      briefEffect: "Tạo màu sắc <strong>chủ quan, chân thực, gần gũi</strong>; làm nổi bật <strong>chiều sâu tâm lý, trải nghiệm cá nhân</strong> và thái độ của nhân vật trung tâm.",
+      fullSign: "Gắn với <strong>nhân vật xưng \"tôi\"</strong>; mọi sự việc, con người chỉ được phản ánh trong phạm vi những gì nhân vật \"tôi\" <strong>trực tiếp nhìn thấy, nghe thấy, trải nghiệm hoặc suy đoán</strong>.",
+      fullNT: "Tạo màu sắc <strong>chủ quan, chân thực, sự gần gũi</strong>; <strong>giới hạn thông tin</strong> giúp khơi gợi sự tò mò, khiến người đọc như đang cùng đồng hành, tương tác và tự khám phá câu chuyện với nhân vật.",
+      fullND: "Tập trung làm nổi bật <strong>chiều sâu tâm lý, trải nghiệm cá nhân</strong> và <strong>thái độ của nhân vật trung tâm</strong> trước hiện thực."
+    },
+    {
+      id: "vp-3-hantri",
+      label: "Ngôi thứ ba hạn tri",
+      title: "Điểm nhìn: Ngôi thứ ba hạn tri",
+      briefSign: "Người kể chuyện <strong>giấu mình (ngôi thứ ba)</strong> nhưng <strong>thu hẹp phạm vi quan sát</strong>, nương theo góc nhìn, nhận thức và cảm xúc của <strong>một nhân vật cụ thể</strong>.",
+      briefEffect: "Vừa giữ vẻ <strong>khách quan của ngôi thứ ba</strong>, vừa tạo <strong>chiều sâu tâm lý</strong>; làm nổi bật <strong>biến chuyển nội tâm, góc khuất tâm hồn</strong> hoặc <strong>bi kịch nhận thức</strong>.",
+      fullSign: "Người kể chuyện <strong>giấu mình (ngôi thứ ba)</strong> nhưng <strong>thu hẹp phạm vi quan sát</strong>, chủ yếu nương theo <strong>góc nhìn, nhận thức và cảm xúc của một nhân vật cụ thể</strong> trong truyện.",
+      fullNT: "Vừa giữ được vẻ <strong>khách quan của ngôi thứ ba</strong>, vừa tạo được <strong>chiều sâu tâm lý</strong> và sự gắn kết gần gũi như điểm nhìn bên trong; <strong>tránh sự áp đặt của người kể toàn năng</strong>.",
+      fullND: "Làm nổi bật những <strong>biến chuyển tinh tế trong nội tâm, góc khuất tâm hồn</strong> hoặc <strong>bi kịch nhận thức</strong> của nhân vật được chọn làm điểm nhìn."
+    },
+    {
+      id: "vp-3-toantri",
+      label: "Ngôi thứ ba toàn tri",
+      title: "Điểm nhìn: Ngôi thứ ba toàn tri",
+      briefSign: "Người kể chuyện <strong>giấu mình, biết tuốt mọi chuyện</strong> từ quá khứ đến hiện tại, ở mọi không gian, <strong>đọc thấu suy nghĩ và nội tâm của từ hai nhân vật trở lên</strong>.",
+      briefEffect: "Tạo cái nhìn <strong>bao quát, khách quan, toàn diện</strong>; tái hiện <strong>bức tranh hiện thực rộng lớn, đa dạng số phận</strong> và mối quan hệ phức tạp.",
+      fullSign: "Người kể chuyện <strong>giấu mình, biết tuốt mọi chuyện</strong> từ quá khứ đến hiện tại, ở mọi không gian, <strong>đọc thấu suy nghĩ và nội tâm của từ hai nhân vật trở lên</strong>.",
+      fullNT: "Tạo cái nhìn <strong>bao quát, khách quan, toàn diện</strong>; cung cấp <strong>thông tin đầy đủ</strong>, không bị chi phối bởi cảm xúc hạn hẹp của riêng một nhân vật nào.",
+      fullND: "Giúp tái hiện <strong>bức tranh hiện thực rộng lớn, đa dạng số phận</strong> và làm rõ <strong>mối quan hệ phức tạp giữa các nhân vật</strong>."
+    },
+    {
+      id: "vp-bentrong",
+      label: "Bên trong",
+      title: "Điểm nhìn: Bên trong",
+      briefSign: "Người kể đi sâu vào <strong>thế giới nội tâm</strong>, miêu tả trực tiếp <strong>dòng ý nghĩ, cảm xúc, tâm trạng, hồi ức</strong> hoặc <strong>độc thoại nội tâm</strong>.",
+      briefEffect: "Tăng tính <strong>chủ quan, trữ tình</strong>; đào sâu tâm lý, phơi bày <strong>xung đột nội tâm, khát vọng thầm kín</strong> hoặc <strong>vẻ đẹp tâm hồn bên trong</strong>.",
+      fullSign: "Người kể đi sâu vào <strong>thế giới nội tâm</strong>, miêu tả trực tiếp <strong>dòng ý nghĩ, cảm xúc, tâm trạng, hồi ức</strong> hoặc <strong>độc thoại nội tâm</strong> của nhân vật.",
+      fullNT: "Tăng tính <strong>chủ quan, trữ tình</strong>; <strong>đào sâu chiều sâu tâm lý nhân vật</strong>, giúp người đọc thấu cảm trực tiếp với nỗi niềm của nhân vật.",
+      fullND: "Phơi bày những <strong>xung đột nội tâm, khát vọng thầm kín</strong> hoặc <strong>vẻ đẹp tâm hồn bên trong</strong> của nhân vật."
+    },
+    {
+      id: "vp-benngoai",
+      label: "Bên ngoài",
+      title: "Điểm nhìn: Bên ngoài",
+      briefSign: "Người kể chỉ <strong>đứng ngoài quan sát</strong> và thuật lại những gì biểu hiện ra bên ngoài (<strong>ngoại hình, cử chỉ, hành động, lời nói, khung cảnh</strong>).",
+      briefEffect: "Tạo giọng điệu <strong>khách quan, tỉnh táo, giàu tính tạo hình và kịch tính</strong>; khắc họa chân thực <strong>bức tranh đời sống, hành vi, thái độ ứng xử</strong>.",
+      fullSign: "Người kể chỉ <strong>đứng ngoài quan sát</strong> và thuật lại những gì biểu hiện ra bên ngoài (<strong>ngoại hình, cử chỉ, hành động, lời nói, khung cảnh</strong>) mà <strong>không đi sâu giải thích tâm lý</strong>.",
+      fullNT: "Tạo giọng điệu <strong>khách quan, tỉnh táo, giàu tính tạo hình và kịch tính</strong>; buộc người đọc phải <strong>tự suy đoán, giải mã tâm lý ẩn sau hành động</strong>.",
+      fullND: "Khắc họa chân thực <strong>bức tranh đời sống, hành vi, thái độ ứng xử</strong> của nhân vật trong hoàn cảnh cụ thể."
+    },
+    {
+      id: "vp-dichchuyen",
+      label: "Dịch chuyển / luân phiên",
+      title: "Điểm nhìn: Dịch chuyển / luân phiên điểm nhìn",
+      briefSign: "Điểm nhìn <strong>không cố định</strong> mà di chuyển từ <strong>bên ngoài vào bên trong</strong>, hoặc <strong>luân phiên</strong> từ nhân vật này sang nhân vật khác (hoặc giữa người kể với nhân vật).",
+      briefEffect: "Tạo <strong>cái nhìn đa chiều, sinh động, biến hóa linh hoạt</strong>; giúp đánh giá sự việc, nhân vật một cách <strong>toàn diện, sâu sắc hơn</strong>.",
+      fullSign: "Điểm nhìn <strong>không cố định</strong> mà di chuyển từ <strong>bên ngoài vào bên trong</strong>, hoặc <strong>luân phiên từ nhân vật này sang nhân vật khác</strong> (hoặc giữa người kể với nhân vật).",
+      fullNT: "Tạo <strong>cái nhìn đa chiều, sinh động</strong>, giúp mạch truyện <strong>biến hóa linh hoạt</strong>, tránh đơn điệu và tăng sức hấp dẫn.",
+      fullND: "Giúp người đọc đánh giá sự việc, nhân vật một cách <strong>toàn diện, sâu sắc hơn</strong> từ nhiều góc độ khác nhau."
+    }
+  ];
+
+  const state = {
+    tab: "trong-tam",
+    topic: "ngoi-ke",
+    activeVp: "vp-1-hantri",
+    openIds: {}
+  };
+
+  function esc(str){
+    return String(str)
+      .replace(/&/g,"&amp;")
+      .replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;");
+  }
+
+  function renderItemBox(opts){
+    const isOpen = !!state.openIds[opts.id];
+    return `
+      <div class="item-box${isOpen ? " open" : ""}" data-item-id="${esc(opts.id)}">
+        <button class="item-summary" type="button" aria-expanded="${isOpen ? "true" : "false"}" data-toggle-id="${esc(opts.id)}">
+          <div class="item-main">
+            <div class="item-title-row">
+              ${opts.icon ? `<span class="item-icon" aria-hidden="true">${opts.icon}</span>` : ""}
+              <span class="item-title">${opts.title}</span>
+              ${opts.subtitle ? `<span class="item-subtitle">${opts.subtitle}</span>` : ""}
+            </div>
+            ${opts.briefHtml}
+          </div>
+          <span class="chevron-btn" aria-hidden="true" title="Xem chi tiết đầy đủ">${CHEVRON_SVG}</span>
+        </button>
+        <div class="detail-panel">${opts.detailHtml}</div>
+      </div>
+    `;
+  }
+
+  function renderSectionHead(title, chip, scopeIds){
+    const allOpen = scopeIds.length > 0 && scopeIds.every(id => !!state.openIds[id]);
+    return `
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">${title}</h2>
+          <span class="section-chip">${chip}</span>
+        </div>
+        <button class="toggle-all-btn" type="button" data-toggle-all="${esc(scopeIds.join(","))}" data-next-state="${allOpen ? "close" : "open"}">
+          ${allOpen ? "Thu gọn chi tiết" : "Mở tất cả chi tiết"}
+        </button>
+      </div>
+    `;
+  }
+
+  function renderNgoiKeTopic(){
+    const vpScope = state.activeVp === "all" ? VIEWPOINTS.map(v => v.id) : [state.activeVp];
+    const scopeIds = ["ngoi-1", "ngoi-3"].concat(vpScope);
+
+    const ngoiKeCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">1. Ngôi kể</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "ngoi-1",
+            icon: "I",
+            title: "Ngôi thứ nhất",
+            briefHtml: `<p class="item-brief">Người kể chuyện <strong>trực tiếp xưng "tôi"</strong>, trực tiếp tham gia hoặc chứng kiến sự việc; tạo sự <strong>chân thực, gần gũi, đáng tin cậy</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Dấu hiệu</span>
+                <p class="detail-text">Người kể chuyện <strong>trực tiếp xưng "tôi"</strong> (hoặc <em>"chúng tôi", "ta", "mình"...</em>), là một nhân vật <strong>trực tiếp tham gia hoặc chứng kiến</strong> các sự việc trong câu chuyện.</p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label nt">Tác dụng</span>
+                <p class="detail-text">Giúp câu chuyện trở nên <strong>chân thực, gần gũi, đáng tin cậy</strong> như lời tự sự của người trong cuộc; dễ dàng <strong>bộc lộ trực tiếp cảm xúc, suy nghĩ, nội tâm</strong> mang tính chủ quan, sâu sắc; tạo sự <strong>kết nối, đồng cảm</strong> giữa nhân vật với người đọc. (<strong>Về nội dung:</strong> góp phần khắc họa rõ nét <strong>tâm trạng/số phận của nhân vật xưng "tôi"</strong> và <strong>chủ đề tác phẩm</strong>).</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "ngoi-3",
+            icon: "III",
+            title: "Ngôi thứ ba",
+            briefHtml: `<p class="item-brief">Người kể chuyện <strong>ẩn mình</strong>, gọi nhân vật bằng <strong>tên riêng</strong> hoặc <strong>đại từ nhân xưng ngôi thứ ba</strong>; kể chuyện <strong>khách quan, linh hoạt, bao quát</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Dấu hiệu</span>
+                <p class="detail-text">Người kể chuyện <strong>ẩn mình</strong>, không tham gia vào câu chuyện, không xưng "tôi", gọi tên các nhân vật bằng <strong>tên riêng</strong> hoặc <strong>đại từ nhân xưng ngôi thứ ba</strong> (<em>"hắn", "y", "anh", "chị", "ông", "bà", "nó"...</em>).</p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label nt">Tác dụng</span>
+                <p class="detail-text">Giúp câu chuyện được kể một cách <strong>khách quan, linh hoạt</strong>, <strong>bao quát được nhiều sự kiện, không gian, thời gian và nhiều nhân vật</strong> khác nhau mà không bị giới hạn bởi góc nhìn của một cá nhân.</p>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const vpPills = VIEWPOINTS.map(v => `
+      <button class="mini-pill${state.activeVp === v.id ? " active" : ""}" type="button" data-vp="${esc(v.id)}">${esc(v.label)}</button>
+    `).join("") + `<button class="mini-pill${state.activeVp === "all" ? " active" : ""}" type="button" data-vp="all">Tất cả (6)</button>`;
+
+    const shownVps = state.activeVp === "all"
+      ? VIEWPOINTS
+      : VIEWPOINTS.filter(v => v.id === state.activeVp);
+
+    const vpBoxes = shownVps.map(v => renderItemBox({
+      id: v.id,
+      icon: "◎",
+      title: v.title,
+      briefHtml: `
+        <div class="brief-kv">
+          <span class="brief-k">Dấu hiệu</span>
+          <span class="brief-v">${v.briefSign}</span>
+          <span class="brief-k">Tác dụng</span>
+          <span class="brief-v">${v.briefEffect}</span>
+        </div>
+      `,
+      detailHtml: `
+        <div class="detail-block">
+          <span class="detail-label">Dấu hiệu</span>
+          <p class="detail-text">${v.fullSign}</p>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label nt">Tác dụng (NT)</span>
+          <p class="detail-text">${v.fullNT}</p>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label nd">Tác dụng (ND)</span>
+          <p class="detail-text">${v.fullND}</p>
+        </div>
+      `
+    })).join("");
+
+    const diemNhinCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">2. Điểm nhìn trần thuật</h3>
+            <span class="card-tag">6 loại</span>
+          </div>
+        </div>
+        <div class="mini-pills" role="tablist" aria-label="Chọn loại điểm nhìn">${vpPills}</div>
+        <div class="item-list">${vpBoxes}</div>
+      </article>
+    `;
+
+    return renderSectionHead("I. Xác định ngôi kể, điểm nhìn và nêu tác dụng", "Trọng tâm 01", scopeIds) +
+      `<div class="cards-stack">${ngoiKeCard}${diemNhinCard}</div>`;
+  }
+
+  function renderLoiLogicTopic(){
+    const scopeIds = ["logic-1", "logic-2", "logic-3", "mo-ho"];
+
+    const logicCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">1. Ba dạng lỗi logic thường gặp</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "logic-1",
+            icon: "1",
+            title: "Lỗi logic 1: Đặt các đối tượng không cùng cấp độ/loại vào quan hệ đồng đẳng",
+            briefHtml: `
+              <p class="item-brief">Đặt các đối tượng <strong>không cùng cấp độ</strong> (cái lớn bao trùm cái nhỏ) hoặc <strong>không cùng phạm trù logic</strong> vào <strong>quan hệ đồng đẳng</strong>.</p>
+              <div class="ex-stack">
+                <div class="ex-row"><span class="badge-sai">✕ Sai</span><span class="ex-text">"Trong phòng có rất nhiều bàn, ghế và đồ nội thất."</span></div>
+                <div class="ex-row"><span class="badge-dung">✓ Sửa</span><span class="ex-text">"...bàn, ghế và <strong>các đồ nội thất khác</strong>."</span></div>
+              </div>
+            `,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Bản chất &amp; Dấu hiệu</span>
+                <p class="detail-text">Đặt các đối tượng <strong>không cùng cấp độ</strong> (cái lớn bao trùm cái nhỏ) hoặc <strong>không cùng phạm trù logic</strong> vào <strong>quan hệ đồng đẳng</strong> (liệt kê, so sánh ngang hàng). <strong>Dấu hiệu:</strong> nhìn <strong>từ nối ngang hàng</strong> (<em>"và", "hay", "hoặc", "cũng như", "như", "vừa... vừa..."</em> hoặc <strong>dấu phẩy liệt kê</strong>).</p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label warn">Ví dụ 1</span>
+                <div class="ex-stack">
+                  <div class="ex-row"><span class="badge-sai">✕ Sai</span><span class="ex-text">"Sử dụng điện gió vừa bảo vệ được môi trường, vừa không tốn nhiên liệu như nhà máy nhiệt điện." <em>(So sánh <strong>điện gió – nguồn năng lượng</strong> với <strong>nhà máy nhiệt điện – cơ sở sản xuất</strong>)</em>.</span></div>
+                  <div class="ex-row"><span class="badge-dung">✓ Sửa</span><span class="ex-text">"Sử dụng điện được tạo ra từ sức gió vừa bảo vệ được môi trường, vừa không tốn nhiên liệu như <strong>điện được tạo ra từ nhà máy nhiệt điện</strong>."</span></div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label warn">Ví dụ 2</span>
+                <div class="ex-stack">
+                  <div class="ex-row"><span class="badge-sai">✕ Sai</span><span class="ex-text">"Trong phòng có rất nhiều bàn, ghế và đồ nội thất." <em>(Bàn, ghế là <strong>cấp độ con</strong>, đồ nội thất là <strong>cấp độ cha</strong>)</em>.</span></div>
+                  <div class="ex-row"><span class="badge-dung">✓ Sửa</span><span class="ex-text">"...bàn, ghế và <strong>các đồ nội thất khác</strong>."</span></div>
+                </div>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "logic-2",
+            icon: "2",
+            title: "Lỗi logic 2: Lẫn lộn các bình diện khi nói về đối tượng / thiếu tương thích ngữ nghĩa",
+            briefHtml: `
+              <p class="item-brief">Gộp <strong>hai bình diện khác nhau</strong> (tác giả vs tác phẩm, con người vs tính cách/hành động, sự vật vs ý nghĩa biểu trưng) làm hai vế <strong>không tương thích về chủ ngữ hoặc logic ngữ nghĩa</strong>.</p>
+              <div class="ex-stack">
+                <div class="ex-row"><span class="badge-sai">✕ Sai</span><span class="ex-text">"Là nhà thơ mới nhất trong các nhà Thơ mới, ‘Vội vàng’ của Xuân Diệu như một bản tuyên ngôn về cách sống của cái tôi cá nhân."</span></div>
+                <div class="ex-row"><span class="badge-dung">✓ Sửa</span><span class="ex-text">"Là nhà thơ mới nhất trong các nhà Thơ mới, <strong>Xuân Diệu đã viết ‘Vội vàng’</strong> như..."</span></div>
+              </div>
+            `,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Bản chất &amp; Dấu hiệu</span>
+                <p class="detail-text">Gộp <strong>hai bình diện khác nhau</strong> (<strong>tác giả vs tác phẩm</strong>, <strong>con người vs tính cách/hành động</strong>, <strong>sự vật vs ý nghĩa biểu trưng</strong>) làm hai vế <strong>không tương thích về chủ ngữ hoặc logic ngữ nghĩa</strong>. <strong>Dấu hiệu:</strong> hay gặp ở câu có <strong>thành phần phụ chỉ đặc điểm/vai trò đứng đầu câu</strong> (<em>"Là...", "Với tư cách là...", "Sinh ra trong..."</em>). Kiểm tra xem <strong>chủ ngữ ngay sau dấu phẩy</strong> có khớp đối tượng vế đầu không.</p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label warn">Ví dụ &amp; Cách sửa</span>
+                <div class="ex-stack">
+                  <div class="ex-row"><span class="badge-sai">✕ Sai</span><span class="ex-text">"Là nhà thơ mới nhất trong các nhà Thơ mới, ‘Vội vàng’ của Xuân Diệu như một bản tuyên ngôn về cách sống của cái tôi cá nhân."</span></div>
+                  <div class="ex-row"><span class="badge-dung">✓ Sửa 1</span><span class="ex-text">"Là nhà thơ mới nhất trong các nhà Thơ mới, <strong>Xuân Diệu đã mang đến cho văn học dân tộc nhiều sáng tác tiêu biểu, trong đó ‘Vội vàng’ được xem như</strong> một bản tuyên ngôn về cách sống của cái tôi cá nhân."</span></div>
+                  <div class="ex-row"><span class="badge-dung">✓ Sửa 2</span><span class="ex-text">"Là nhà thơ mới nhất trong các nhà Thơ mới, <strong>Xuân Diệu đã viết ‘Vội vàng’</strong> như..."</span></div>
+                </div>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "logic-3",
+            icon: "3",
+            title: "Lỗi logic 3: Mâu thuẫn về ý nghĩa hoặc quan hệ nhân – quả giữa các vế câu",
+            briefHtml: `
+              <p class="item-brief">Các vế <strong>mâu thuẫn nội tại về nghĩa</strong>, hoặc <strong>dùng sai quan hệ từ gây đảo ngược nhân – quả</strong>.</p>
+              <div class="ex-stack">
+                <div class="ex-row"><span class="badge-sai">✕ Sai</span><span class="ex-text">"Loan không thích nghệ thuật, vì cô ấy không biết làm thơ."</span></div>
+                <div class="ex-row"><span class="badge-dung">✓ Sửa</span><span class="ex-text">"Loan không thích nghệ thuật <strong>nên</strong> cô ấy không tìm hiểu về thơ."</span></div>
+              </div>
+            `,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Bản chất</span>
+                <p class="detail-text">Các vế <strong>mâu thuẫn nội tại về nghĩa</strong>, hoặc <strong>dùng sai quan hệ từ</strong> gây <strong>đảo ngược nhân – quả</strong>.</p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label warn">Ví dụ &amp; Cách sửa</span>
+                <div class="ex-stack">
+                  <div class="ex-row"><span class="badge-sai">✕ Sai</span><span class="ex-text">"Loan không thích nghệ thuật, vì cô ấy không biết làm thơ."</span></div>
+                  <div class="ex-row"><span class="badge-dung">✓ Sửa 1</span><span class="ex-text">"Loan không thích nghệ thuật <strong>nên</strong> cô ấy không tìm hiểu về thơ."</span></div>
+                  <div class="ex-row"><span class="badge-dung">✓ Sửa 2</span><span class="ex-text">"<strong>Tuy</strong> không biết làm thơ <strong>nhưng</strong> Loan vẫn rất yêu thích nghệ thuật."</span></div>
+                </div>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const moHoCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">2. Lỗi câu mơ hồ</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "mo-ho",
+            icon: "?",
+            title: "Lỗi câu mơ hồ",
+            briefHtml: `
+              <p class="item-brief">Lỗi <strong>dùng từ hoặc cấu tạo ngữ pháp</strong> khiến hiểu theo <strong>2 (hoặc nhiều) cách khác nhau</strong>.</p>
+              <div class="ex-stack">
+                <div class="ex-row"><span class="badge-sai">✕ Ví dụ</span><span class="ex-text">"Các cảnh sát truy tìm tên tội phạm không để lại dấu vết."</span></div>
+              </div>
+            `,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Bản chất</span>
+                <p class="detail-text">Lỗi <strong>dùng từ hoặc cấu tạo ngữ pháp</strong> khiến hiểu theo <strong>2 (hoặc nhiều) cách khác nhau</strong>.</p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label warn">Ví dụ &amp; Cách hiểu</span>
+                <p class="detail-text">"Các cảnh sát truy tìm tên tội phạm không để lại dấu vết."</p>
+                <ul class="detail-list">
+                  <li><strong>Cách hiểu 1:</strong> Tên tội phạm <strong>không để lại dấu vết</strong>.</li>
+                  <li><strong>Cách hiểu 2:</strong> Cảnh sát <strong>truy tìm bí mật không để lại dấu vết</strong>.</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label nd">Cách sửa</span>
+                <div class="ex-stack">
+                  <div class="ex-row"><span class="badge-dung">✓ Cách 1</span><span class="ex-text">"Các cảnh sát truy tìm tên tội phạm <strong>đã trốn chạy mà không để lại dấu vết</strong>."</span></div>
+                  <div class="ex-row"><span class="badge-dung">✓ Cách 2</span><span class="ex-text">"Các cảnh sát <strong>bí mật</strong> truy tìm tên tội phạm..."</span></div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label">Lưu ý phân biệt</span>
+                <p class="detail-text">Phân biệt <strong>lỗi câu mơ hồ</strong> (<strong>sơ suất diễn đạt</strong> trong văn bản thông thường/nghị luận) với <strong>tính đa nghĩa</strong> (<strong>dụng ý nghệ thuật</strong> của nhà văn/nhà thơ nhằm gợi nhiều liên tưởng).</p>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    return renderSectionHead("II. Lỗi logic và lỗi câu mơ hồ (kèm cách sửa)", "Trọng tâm 02", scopeIds) +
+      `<div class="cards-stack">${logicCard}${moHoCard}</div>`;
+  }
+
+  function renderNoiMiaTopic(){
+    const scopeIds = ["bp-noimia", "bp-nghichngu"];
+
+    const content = `
+      <div class="card-grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h3 class="card-title">Nói mỉa</h3>
+            </div>
+          </div>
+          <div class="item-list">
+            ${renderItemBox({
+              id: "bp-noimia",
+              icon: "❝",
+              title: "Nói mỉa",
+              briefHtml: `
+                <p class="item-brief">Dùng từ ngữ <strong>khen ngợi, lịch sự, trang trọng/trung tính</strong> để chỉ điều đáng chê bai; đối lập giữa <strong>hiển ngôn</strong> và <strong>hàm ngôn</strong> dựa trên <strong>ngữ cảnh</strong>.</p>
+                <div class="compare-ex">VD: "hay ho", "đẹp mặt", "vĩ nhân", "cảm ơn ngài đã dạy quá lời..."</div>
+              `,
+              detailHtml: `
+                <div class="detail-block">
+                  <span class="detail-label">Dấu hiệu</span>
+                  <p class="detail-text">Dùng từ ngữ <strong>khen ngợi, lịch sự, trang trọng/trung tính</strong> (<em>"hay ho", "đẹp mặt", "vĩ nhân", "cảm ơn ngài đã dạy quá lời..."</em>), nêu <strong>tình huống phi lý</strong> hoặc cố tình <strong>nhại giọng</strong> để chỉ điều đáng chê bai; <strong>đối lập giữa nghĩa bề mặt (hiển ngôn) và ý châm biếm ngầm (hàm ngôn)</strong> dựa trên <strong>ngữ cảnh</strong>.</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label nt">Tác dụng</span>
+                  <p class="detail-text">Bộc lộ thái độ <strong>mỉa mai, châm biếm, phê phán kín đáo nhưng sâu cay</strong>; tạo <strong>tiếng cười trào phúng</strong>, tăng sức biểu cảm.</p>
+                </div>
+              `
+            })}
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h3 class="card-title">Nghịch ngữ</h3>
+            </div>
+          </div>
+          <div class="item-list">
+            ${renderItemBox({
+              id: "bp-nghichngu",
+              icon: "⇄",
+              title: "Nghịch ngữ",
+              briefHtml: `
+                <p class="item-brief"><strong>Kết hợp trực tiếp hai từ/cụm từ trái ngược, phi lý</strong> đặt cạnh nhau ngay trong một cụm từ/câu; <strong>nhận ra ngay</strong> không cần đối chiếu hoàn cảnh bên ngoài.</p>
+                <div class="compare-ex">VD: "hạnh phúc của một tang gia", "chết một cách bình tĩnh", "tiếng im lặng dữ dội"</div>
+              `,
+              detailHtml: `
+                <div class="detail-block">
+                  <span class="detail-label">Dấu hiệu</span>
+                  <p class="detail-text"><strong>Kết hợp trực tiếp hai từ/cụm từ trái ngược, phi lý</strong> đặt cạnh nhau ngay trong một cụm từ/câu (<em>"hạnh phúc của một tang gia", "chết một cách bình tĩnh", "tiếng im lặng dữ dội"...</em>). <strong>Nhận ra ngay</strong> không cần đối chiếu hoàn cảnh bên ngoài.</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label nt">Tác dụng</span>
+                  <p class="detail-text">Tạo <strong>ấn tượng mạnh, bất ngờ về nhận thức</strong>; làm nổi bật <strong>bản chất trớ trêu, phi lý, mâu thuẫn</strong> của đối tượng/hiện thực; <strong>cô đọng ý nghĩa sâu sắc</strong> (châm biếm hoặc triết lý, gợi cảm xúc mạnh).</p>
+                </div>
+              `
+            })}
+          </div>
+        </article>
+      </div>
+    `;
+
+    return renderSectionHead("III. Biện pháp tu từ Nói mỉa và Nghịch ngữ", "Trọng tâm 03", scopeIds) + content;
+  }
+
+  function renderKiAoTopic(){
+    const scopeIds = ["ka-nv", "ka-kgtg", "ka-ct", "ka-nt", "ka-nd"];
+
+    const signCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">1. Dấu hiệu nhận biết</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "ka-nv",
+            icon: "1",
+            title: "Nhân vật kì ảo",
+            briefHtml: `<p class="item-brief"><strong>Thần tiên, ma quỷ, yêu tinh, hồn ma hiển linh</strong>, nguồn gốc/năng lực siêu nhiên (hô mưa gọi gió, biến hóa...).</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Dấu hiệu</span>
+                <p class="detail-text"><strong>Thần tiên, ma quỷ, yêu tinh, hồn ma hiển linh</strong>, <strong>nguồn gốc/năng lực siêu nhiên</strong> (hô mưa gọi gió, biến hóa...).</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "ka-kgtg",
+            icon: "2",
+            title: "Không gian – thời gian kì ảo",
+            briefHtml: `<p class="item-brief"><strong>Tương giao cõi trần – âm ti – thủy phủ – tiên giới</strong>; <strong>thời gian chênh lệch hoặc ngưng đọng</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Dấu hiệu</span>
+                <p class="detail-text"><strong>Tương giao cõi trần – âm ti – thủy phủ – tiên giới</strong>; <strong>thời gian chênh lệch hoặc ngưng đọng</strong>.</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "ka-ct",
+            icon: "3",
+            title: "Chi tiết / sự việc siêu nhiên",
+            briefHtml: `<p class="item-brief"><strong>Giấc mộng báo trước, phép thuật, hồi sinh, biến hóa hình dạng, vật thiêng...</strong> đan xen <strong>sự việc có thật</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Dấu hiệu</span>
+                <p class="detail-text"><strong>Giấc mộng báo trước, phép thuật, hồi sinh, biến hóa hình dạng, vật thiêng...</strong> đan xen <strong>sự việc có thật</strong> (<strong>địa danh, niên đại, nhân vật lịch sử</strong>).</p>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const effectCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">2. Tác dụng của chi tiết kì ảo</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "ka-nt",
+            icon: "NT",
+            title: "Tác dụng (NT)",
+            briefHtml: `<p class="item-brief">Thể hiện <strong>đặc trưng của thể loại truyện truyền kì</strong>; tạo sự <strong>lôi cuốn, li kì, hấp dẫn, sinh động</strong>, <strong>kích thích trí tưởng tượng</strong> của người đọc.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label nt">Tác dụng (NT)</span>
+                <ul class="detail-list">
+                  <li>Thể hiện <strong>đặc trưng của thể loại truyện truyền kì</strong>.</li>
+                  <li>Tạo sự <strong>lôi cuốn, li kì, hấp dẫn, sinh động</strong> cho câu chuyện, <strong>kích thích trí tưởng tượng</strong> của người đọc.</li>
+                </ul>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "ka-nd",
+            icon: "ND",
+            title: "Tác dụng (ND)",
+            briefHtml: `<p class="item-brief"><strong>"Lấy kì nói thực"</strong> để lí giải, <strong>khắc họa đậm nét nhân vật và sự việc</strong>; thể hiện <strong>dụng ý của nhà văn</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label nd">Tác dụng (ND)</span>
+                <ul class="detail-list">
+                  <li><strong>"Lấy kì nói thực"</strong> để lí giải, <strong>khắc họa đậm nét nhân vật và sự việc</strong> (làm nổi bật <strong>phẩm chất, số phận nhân vật</strong> hoặc <strong>tính chất đặc biệt của sự kiện</strong>).</li>
+                  <li>Thể hiện <strong>dụng ý của nhà văn</strong> (bày tỏ thái độ <strong>phê phán hiện thực</strong>, <strong>ngợi ca phẩm chất tốt đẹp</strong>, <strong>niềm tin vào công lý/luật nhân quả</strong> hoặc <strong>gửi gắm thông điệp nhân sinh</strong>).</li>
+                </ul>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    return renderSectionHead("IV. Yếu tố kì ảo trong truyện truyền kì", "Trọng tâm 04", scopeIds) +
+      `<div class="cards-stack">${signCard}${effectCard}</div>`;
+  }
+
+  function renderMoRongTab(){
+    const scopeIds = ["mr-tuongdong", "mr-khacbiet", "mr-nuatructiep", "mr-luande", "mr-luandiem", "mr-bangchung", "mr-nhanxet", "mr-danghia"];
+
+    const ngonNguCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">1. Ngôn ngữ người kể chuyện &amp; ngôn ngữ nhân vật</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "mr-tuongdong",
+            icon: "≈",
+            title: "Tương đồng",
+            briefHtml: `<p class="item-brief">Cùng <strong>phản ánh hiện thực, bối cảnh đời sống</strong>, phục vụ <strong>chủ đề chung</strong>; thường chia sẻ <strong>chất liệu ngôn ngữ chung</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Tương đồng</span>
+                <p class="detail-text">Cùng <strong>phản ánh hiện thực, bối cảnh đời sống</strong>, phục vụ <strong>chủ đề chung</strong>; thường chia sẻ <strong>chất liệu ngôn ngữ chung</strong> (<strong>đời thường/khẩu ngữ</strong>, <strong>trào phúng/châm biếm</strong>, hoặc <strong>trữ tình</strong> tùy phong cách tác phẩm).</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "mr-khacbiet",
+            icon: "≠",
+            title: "Khác biệt",
+            briefHtml: `<p class="item-brief"><strong>Ngôn ngữ người kể chuyện</strong> dẫn dắt, miêu tả, thường khách quan/tỉnh táo hơn; <strong>ngôn ngữ nhân vật</strong> là lời trực tiếp, <strong>cá thể hóa cao</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Ngôn ngữ người kể chuyện</span>
+                <p class="detail-text"><strong>Dẫn dắt, miêu tả không gian, khung cảnh, diễn biến, ngoại hình</strong>, thường <strong>khách quan/tỉnh táo hơn</strong> (vẫn có thể lồng bình luận kín đáo).</p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label nt">Ngôn ngữ nhân vật</span>
+                <p class="detail-text">Là <strong>lời trực tiếp (đối thoại, độc thoại)</strong>, <strong>cá thể hóa cao</strong>, bộc lộ trực tiếp <strong>tính cách, tâm trạng, trình độ văn hóa, vị thế xã hội</strong> qua <strong>xưng hô, ngữ điệu, từ ngữ đặc trưng</strong>.</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "mr-nuatructiep",
+            icon: "✦",
+            title: "Lưu ý thêm: Lời nửa trực tiếp",
+            briefHtml: `<p class="item-brief">Trong truyện hiện đại: <strong>lời người kể nhưng mang giọng điệu, suy nghĩ của nhân vật</strong> — giúp <strong>xóa nhòa ranh giới, thâm nhập sâu nội tâm</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label nd">Lời nửa trực tiếp</span>
+                <p class="detail-text"><strong>Lời nửa trực tiếp</strong> (truyện hiện đại: <strong>lời người kể nhưng mang giọng điệu, suy nghĩ của nhân vật</strong>) giúp <strong>xóa nhòa ranh giới, thâm nhập sâu nội tâm nhân vật</strong>.</p>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const lapLuanCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">2. Nghệ thuật lập luận trong văn bản nghị luận</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "mr-luande",
+            icon: "LĐ",
+            title: "Luận đề",
+            briefHtml: `<p class="item-brief"><strong>Vấn đề trung tâm bao trùm toàn văn bản</strong>; dấu hiệu ở <strong>nhan đề, mở đầu và câu chủ đề các đoạn</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Luận đề</span>
+                <p class="detail-text"><strong>Vấn đề trung tâm bao trùm toàn văn bản</strong>; dấu hiệu ở <strong>nhan đề, mở đầu và câu chủ đề các đoạn</strong>.</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "mr-luandiem",
+            icon: "1-2",
+            title: "Hệ thống luận điểm",
+            briefHtml: `<p class="item-brief"><strong>Ý kiến/khía cạnh nhỏ</strong> triển khai trực tiếp luận đề; chia tách vấn đề thành <strong>tầng bậc rõ ràng, mạch lạc, logic</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label">Hệ thống luận điểm</span>
+                <p class="detail-text"><strong>Ý kiến/khía cạnh nhỏ</strong> triển khai trực tiếp luận đề; chia tách vấn đề thành <strong>tầng bậc rõ ràng, mạch lạc, logic</strong> (<strong>bản chất → vai trò/ý nghĩa → giải pháp/hành động</strong>).</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "mr-bangchung",
+            icon: "✓",
+            title: "Bằng chứng (dẫn chứng)",
+            briefHtml: `<p class="item-brief"><strong>Cơ sở thực tiễn xác thực, khách quan, đáng tin cậy</strong> chứng minh lí lẽ/luận điểm; biến vấn đề trừu tượng thành <strong>cụ thể, sinh động</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label nd">Bằng chứng (dẫn chứng)</span>
+                <p class="detail-text"><strong>Cơ sở thực tiễn xác thực, khách quan, đáng tin cậy</strong> chứng minh lí lẽ/luận điểm; biến vấn đề trừu tượng thành <strong>cụ thể, sinh động, gần gũi</strong>, <strong>tăng sức thuyết phục</strong>.</p>
+              </div>
+            `
+          })}
+          ${renderItemBox({
+            id: "mr-nhanxet",
+            icon: "★",
+            title: "Nhận xét nghệ thuật lập luận",
+            briefHtml: `<p class="item-brief"><strong>Cấu trúc &amp; trình tự</strong> · <strong>Phối hợp thao tác lập luận</strong> · <strong>Ngôn ngữ &amp; giọng điệu</strong>.</p>`,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label nt">Nhận xét nghệ thuật lập luận</span>
+                <ul class="detail-list">
+                  <li><strong>Cấu trúc &amp; trình tự:</strong> <strong>chặt chẽ</strong>, <strong>diễn dịch/quy nạp/tầng bậc/bác bỏ rồi khẳng định</strong>.</li>
+                  <li><strong>Phối hợp thao tác lập luận:</strong> <strong>giải thích, phân tích, chứng minh, bình luận, so sánh, bác bỏ</strong> + <strong>lí lẽ sắc bén, bằng chứng tiêu biểu</strong>.</li>
+                  <li><strong>Ngôn ngữ &amp; giọng điệu:</strong> <strong>chính xác, biểu cảm</strong>, tu từ như <strong>điệp ngữ/câu hỏi tu từ/ẩn dụ</strong>; giọng <strong>khách quan/đanh thép/tâm tình/triết lý</strong>.</li>
+                </ul>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const daNghiaCard = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">3. Lưu ý phân biệt: Lỗi câu mơ hồ vs Tính đa nghĩa</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "mr-danghia",
+            icon: "!",
+            title: "Lỗi câu mơ hồ vs Tính đa nghĩa",
+            briefHtml: `<p class="item-brief">Phân biệt <strong>lỗi câu mơ hồ</strong> (sơ suất diễn đạt) với <strong>tính đa nghĩa</strong> (dụng ý nghệ thuật).</p>`,
+            detailHtml: `
+              <div class="compare-grid">
+                <div class="compare-col">
+                  <div class="compare-col-title"><span class="badge-sai">Lỗi câu mơ hồ</span></div>
+                  <p><strong>Sơ suất diễn đạt</strong> trong <strong>văn bản thông thường/nghị luận</strong>.</p>
+                </div>
+                <div class="compare-col">
+                  <div class="compare-col-title"><span class="badge-dung">Tính đa nghĩa</span></div>
+                  <p><strong>Dụng ý nghệ thuật</strong> của nhà văn/nhà thơ nhằm <strong>gợi nhiều liên tưởng</strong>.</p>
+                </div>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    return renderSectionHead("V. Mở rộng: Ngôn ngữ trong truyện & Nghệ thuật lập luận", "Thẻ Mở rộng", scopeIds) +
+      `<div class="cards-stack">${ngonNguCard}${lapLuanCard}${daNghiaCard}</div>`;
+  }
+
+  function renderKhacNhauTab(){
+    const scopeIds = ["cmp-noimia", "cmp-danghia", "cmp-ngonngu", "cmp-diemnhin"];
+
+    const card1 = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">1. Bảng phân biệt Nói mỉa vs Nghịch ngữ</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "cmp-noimia",
+            icon: "⇄",
+            title: "Nói mỉa vs Nghịch ngữ",
+            briefHtml: `
+              <div class="compare-grid">
+                <div class="compare-col">
+                  <div class="compare-col-title">Nói mỉa</div>
+                  <p><strong>Đối lập nghĩa bề mặt (khen) – hàm ẩn (chê)</strong>, cần <strong>ngữ cảnh</strong>.</p>
+                  <div class="compare-ex">VD: "hay ho", "đẹp mặt", "vĩ nhân", "cảm ơn ngài đã dạy quá lời..."</div>
+                </div>
+                <div class="compare-col">
+                  <div class="compare-col-title">Nghịch ngữ</div>
+                  <p><strong>Kết hợp trực tiếp yếu tố trái nghĩa</strong> ngay trên bề mặt câu chữ.</p>
+                  <div class="compare-ex">VD: "hạnh phúc của một tang gia", "chết một cách bình tĩnh", "tiếng im lặng dữ dội"</div>
+                </div>
+              </div>
+            `,
+            detailHtml: `
+              <table class="compare-table">
+                <thead>
+                  <tr><th>Tiêu chí</th><th>Nói mỉa</th><th>Nghịch ngữ</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bản chất</td>
+                    <td><strong>Đối lập nghĩa bề mặt (khen) – hàm ẩn (chê)</strong>, cần <strong>ngữ cảnh</strong>.</td>
+                    <td><strong>Kết hợp trực tiếp yếu tố trái nghĩa</strong> ngay trên bề mặt câu chữ.</td>
+                  </tr>
+                  <tr>
+                    <td>Hình thức</td>
+                    <td><strong>Lời khen, giọng lịch sự, nhại, điều kiện phi lý</strong>.</td>
+                    <td><strong>Ghép 2 khái niệm đối lập nhau</strong> (VD: "hạnh phúc" – "tang gia").</td>
+                  </tr>
+                  <tr>
+                    <td>Mục đích</td>
+                    <td><strong>Luôn nhằm chê bai, châm biếm, phê phán</strong>.</td>
+                    <td>Tạo <strong>cú hích nhận thức</strong>, nhấn mạnh sự trớ trêu, phi lý (<strong>có thể châm biếm hoặc không</strong>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const card2 = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">2. Lỗi câu mơ hồ vs Tính đa nghĩa</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "cmp-danghia",
+            icon: "⚖",
+            title: "Phân biệt Lỗi câu mơ hồ và Tính đa nghĩa",
+            briefHtml: `
+              <div class="compare-grid">
+                <div class="compare-col">
+                  <div class="compare-col-title"><span class="badge-sai">Lỗi câu mơ hồ</span></div>
+                  <p><strong>Sơ suất diễn đạt</strong> trong <strong>văn bản thông thường/nghị luận</strong>.</p>
+                </div>
+                <div class="compare-col">
+                  <div class="compare-col-title"><span class="badge-dung">Tính đa nghĩa</span></div>
+                  <p><strong>Dụng ý nghệ thuật</strong> của nhà văn/nhà thơ nhằm <strong>gợi nhiều liên tưởng</strong>.</p>
+                </div>
+              </div>
+            `,
+            detailHtml: `
+              <div class="detail-block">
+                <span class="detail-label warn">Ví dụ lỗi câu mơ hồ</span>
+                <p class="detail-text">"Các cảnh sát truy tìm tên tội phạm không để lại dấu vết." (Cách hiểu 1: Tên tội phạm không để lại dấu vết; Cách hiểu 2: Cảnh sát truy tìm bí mật không để lại dấu vết).</p>
+              </div>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const card3 = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">3. Ngôn ngữ người kể chuyện vs Ngôn ngữ nhân vật</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "cmp-ngonngu",
+            icon: "✎",
+            title: "Ngôn ngữ người kể chuyện vs Ngôn ngữ nhân vật",
+            briefHtml: `
+              <div class="compare-grid">
+                <div class="compare-col">
+                  <div class="compare-col-title">Ngôn ngữ người kể chuyện</div>
+                  <p><strong>Dẫn dắt, miêu tả</strong> không gian, khung cảnh, diễn biến, ngoại hình; thường <strong>khách quan/tỉnh táo hơn</strong>.</p>
+                </div>
+                <div class="compare-col">
+                  <div class="compare-col-title">Ngôn ngữ nhân vật</div>
+                  <p><strong>Lời trực tiếp (đối thoại, độc thoại)</strong>, <strong>cá thể hóa cao</strong>, bộc lộ trực tiếp tính cách, tâm trạng, trình độ văn hóa, vị thế xã hội.</p>
+                </div>
+              </div>
+            `,
+            detailHtml: `
+              <table class="compare-table">
+                <thead>
+                  <tr><th>Tiêu chí</th><th>Ngôn ngữ người kể chuyện</th><th>Ngôn ngữ nhân vật</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Khác biệt</td>
+                    <td><strong>Dẫn dắt, miêu tả</strong> không gian, khung cảnh, diễn biến, ngoại hình, thường <strong>khách quan/tỉnh táo hơn</strong> (vẫn có thể lồng bình luận kín đáo).</td>
+                    <td>Là <strong>lời trực tiếp (đối thoại, độc thoại)</strong>, <strong>cá thể hóa cao</strong>, bộc lộ trực tiếp <strong>tính cách, tâm trạng, trình độ văn hóa, vị thế xã hội</strong> qua xưng hô, ngữ điệu, từ ngữ đặc trưng.</td>
+                  </tr>
+                  <tr>
+                    <td>Tương đồng</td>
+                    <td colspan="2">Cùng <strong>phản ánh hiện thực, bối cảnh đời sống</strong>, phục vụ <strong>chủ đề chung</strong>; thường chia sẻ chất liệu ngôn ngữ chung (đời thường/khẩu ngữ, trào phúng/châm biếm, hoặc trữ tình tùy phong cách tác phẩm).</td>
+                  </tr>
+                  <tr>
+                    <td>Lưu ý thêm</td>
+                    <td colspan="2"><strong>Lời nửa trực tiếp</strong> (truyện hiện đại: lời người kể nhưng mang giọng điệu, suy nghĩ của nhân vật) giúp <strong>xóa nhòa ranh giới, thâm nhập sâu nội tâm nhân vật</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    const card4 = `
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h3 class="card-title">4. Ngôi kể &amp; Điểm nhìn (Đối chiếu nhanh)</h3>
+          </div>
+        </div>
+        <div class="item-list">
+          ${renderItemBox({
+            id: "cmp-diemnhin",
+            icon: "◉",
+            title: "Ngôi thứ nhất vs Ngôi thứ ba · Hạn tri vs Toàn tri · Bên trong vs Bên ngoài",
+            briefHtml: `
+              <div class="compare-grid">
+                <div class="compare-col">
+                  <div class="compare-col-title">Hạn tri vs Toàn tri</div>
+                  <p><strong>Hạn tri:</strong> thu hẹp trong phạm vi 1 nhân vật. <strong>Toàn tri:</strong> biết tuốt mọi chuyện, đọc thấu nội tâm <strong>từ hai nhân vật trở lên</strong>.</p>
+                </div>
+                <div class="compare-col">
+                  <div class="compare-col-title">Bên trong vs Bên ngoài</div>
+                  <p><strong>Bên trong:</strong> đi sâu vào <strong>thế giới nội tâm</strong>. <strong>Bên ngoài:</strong> chỉ thuật lại <strong>biểu hiện bên ngoài</strong> không đi sâu giải thích tâm lý.</p>
+                </div>
+              </div>
+            `,
+            detailHtml: `
+              <table class="compare-table">
+                <thead>
+                  <tr><th>Cặp đối chiếu</th><th>Dấu hiệu</th><th>Tác dụng</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ngôi thứ nhất vs Ngôi thứ ba</td>
+                    <td>Ngôi thứ nhất: <strong>trực tiếp xưng "tôi"</strong>, tham gia/chứng kiến. Ngôi thứ ba: <strong>ẩn mình</strong>, gọi bằng tên riêng hoặc đại từ ngôi ba.</td>
+                    <td>Ngôi thứ nhất: <strong>chân thực, gần gũi, đáng tin cậy</strong>, dễ bộc lộ nội tâm chủ quan. Ngôi thứ ba: <strong>khách quan, linh hoạt, bao quát</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td>Hạn tri vs Toàn tri</td>
+                    <td>Hạn tri: phản ánh trong phạm vi <strong>1 nhân vật</strong> (ngôi 1 hoặc ngôi 3). Toàn tri: <strong>biết tuốt</strong> quá khứ – hiện tại, đọc thấu nội tâm <strong>từ hai nhân vật trở lên</strong>.</td>
+                    <td>Hạn tri: tạo sự gần gũi, tò mò, làm nổi bật <strong>chiều sâu tâm lý</strong> nhân vật. Toàn tri: tạo cái nhìn <strong>bao quát, khách quan, toàn diện</strong>, tái hiện bức tranh hiện thực rộng lớn.</td>
+                  </tr>
+                  <tr>
+                    <td>Bên trong vs Bên ngoài</td>
+                    <td>Bên trong: miêu tả trực tiếp <strong>dòng ý nghĩ, cảm xúc, hồi ức, độc thoại nội tâm</strong>. Bên ngoài: chỉ thuật <strong>ngoại hình, cử chỉ, hành động, lời nói, khung cảnh</strong>.</td>
+                    <td>Bên trong: tăng tính <strong>chủ quan, trữ tình</strong>, phơi bày xung đột nội tâm. Bên ngoài: giọng <strong>khách quan, tỉnh táo, giàu tính tạo hình và kịch tính</strong>, buộc người đọc tự suy đoán.</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          })}
+        </div>
+      </article>
+    `;
+
+    return renderSectionHead("Đối chiếu sự khác nhau", "Thẻ So sánh", scopeIds) +
+      `<div class="cards-stack">${card1}${card2}${card3}${card4}</div>`;
+  }
+
+  function render(){
+    const topicBar = document.getElementById("topic-bar");
+    const container = document.getElementById("app-content");
+
+    document.querySelectorAll(".main-tab").forEach(btn => {
+      const active = btn.dataset.tab === state.tab;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    topicBar.classList.toggle("hidden", state.tab !== "trong-tam");
+    if (state.tab === "trong-tam"){
+      document.querySelectorAll(".topic-pill").forEach(btn => {
+        const active = btn.dataset.topic === state.topic;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
+    if (state.tab === "trong-tam"){
+      if (state.topic === "ngoi-ke") container.innerHTML = renderNgoiKeTopic();
+      else if (state.topic === "loi-logic") container.innerHTML = renderLoiLogicTopic();
+      else if (state.topic === "noi-mia") container.innerHTML = renderNoiMiaTopic();
+      else container.innerHTML = renderKiAoTopic();
+    } else if (state.tab === "mo-rong"){
+      container.innerHTML = renderMoRongTab();
+    } else {
+      container.innerHTML = renderKhacNhauTab();
+    }
+  }
+
+  // Event delegation for main tabs, topic pills, mini pills, item chevrons & toggle-all
+  document.addEventListener("click", function(e){
+    const tabBtn = e.target.closest(".main-tab");
+    if (tabBtn){
+      state.tab = tabBtn.dataset.tab;
+      render();
+      return;
+    }
+
+    const topicBtn = e.target.closest(".topic-pill");
+    if (topicBtn){
+      state.topic = topicBtn.dataset.topic;
+      render();
+      return;
+    }
+
+    const vpBtn = e.target.closest(".mini-pill");
+    if (vpBtn){
+      state.activeVp = vpBtn.dataset.vp;
+      render();
+      return;
+    }
+
+    const toggleAllBtn = e.target.closest(".toggle-all-btn");
+    if (toggleAllBtn){
+      const ids = (toggleAllBtn.dataset.toggleAll || "").split(",").filter(Boolean);
+      const shouldOpen = toggleAllBtn.dataset.nextState === "open";
+      ids.forEach(id => { state.openIds[id] = shouldOpen; });
+      render();
+      return;
+    }
+
+    const summaryBtn = e.target.closest("[data-toggle-id]");
+    if (summaryBtn){
+      const id = summaryBtn.dataset.toggleId;
+      state.openIds[id] = !state.openIds[id];
+      const box = summaryBtn.closest(".item-box");
+      if (box){
+        const isOpen = !!state.openIds[id];
+        box.classList.toggle("open", isOpen);
+        summaryBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      }
+      // Sync toggle-all label if present
+      const allBtn = document.querySelector(".toggle-all-btn");
+      if (allBtn){
+        const ids = (allBtn.dataset.toggleAll || "").split(",").filter(Boolean);
+        const allOpen = ids.length > 0 && ids.every(x => !!state.openIds[x]);
+        allBtn.dataset.nextState = allOpen ? "close" : "open";
+        allBtn.textContent = allOpen ? "Thu gọn chi tiết" : "Mở tất cả chi tiết";
+      }
+    }
+  });
+
+  // Theme switch (with safe try/catch localStorage)
+  const themeBtn = document.getElementById("theme-toggle");
+  function applyTheme(mode){
+    const safeMode = mode === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", safeMode);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", safeMode === "light" ? "#f2f6ff" : "#080d19");
+    try { localStorage.setItem("stvh12_theme", safeMode); } catch (err) {}
+  }
+  try {
+    const saved = localStorage.getItem("stvh12_theme");
+    if (saved === "light" || saved === "dark") applyTheme(saved);
+  } catch (err) {}
+
+  themeBtn.addEventListener("click", function(){
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(current === "dark" ? "light" : "dark");
+  });
+
+  // Reading progress bar & back-to-top button
+  const progressBar = document.getElementById("read-progress");
+  const btnTop = document.getElementById("btn-top");
+  function onScroll(){
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+    progressBar.style.width = pct.toFixed(1) + "%";
+    btnTop.classList.toggle("show", window.scrollY > 220);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  btnTop.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  render();
+  onScroll();
+})();
+</script>
+</body>
+</html>
