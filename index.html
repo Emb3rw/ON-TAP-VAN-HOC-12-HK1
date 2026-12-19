@@ -543,7 +543,8 @@ html[data-theme="light"] .section-chip{color:#4959c2;border-color:#cbd3ff}
   border-color:rgba(139,124,255,.48);
   box-shadow:0 8px 24px rgba(0,0,0,.22);
 }
-.item-summary{
+.item-summary,
+.item-summary-static{
   width:100%;
   display:flex;
   align-items:flex-start;
@@ -555,8 +556,13 @@ html[data-theme="light"] .section-chip{color:#4959c2;border-color:#cbd3ff}
   color:inherit;
   font:inherit;
   text-align:left;
+}
+.item-summary{
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
+}
+.item-box.item-static:hover{
+  border-color:var(--bd);
 }
 .item-main{
   flex:1;
@@ -925,8 +931,8 @@ html[data-theme="dark"] .brief-v strong{
     <div class="main-tabs" role="tablist">
       <span id="main-tab-slider" class="main-tab-slider no-anim" aria-hidden="true"></span>
       <button class="main-tab active" type="button" role="tab" aria-selected="true" data-tab="trong-tam">1. Trọng tâm</button>
-      <button class="main-tab" type="button" role="tab" aria-selected="false" data-tab="mo-rong">2. Mở rộng</button>
-      <button class="main-tab" type="button" role="tab" aria-selected="false" data-tab="khac-nhau">3. Sự khác nhau</button>
+      <button class="main-tab" type="button" role="tab" aria-selected="false" data-tab="khac-nhau">2. Sự khác nhau</button>
+      <button class="main-tab" type="button" role="tab" aria-selected="false" data-tab="mo-rong">3. Mở rộng</button>
     </div>
   </nav>
 
@@ -936,6 +942,7 @@ html[data-theme="dark"] .brief-v strong{
     <button class="topic-pill" type="button" role="tab" aria-selected="false" data-topic="loi-logic"><span class="dot"></span>Lỗi logic &amp; Mơ hồ</button>
     <button class="topic-pill" type="button" role="tab" aria-selected="false" data-topic="noi-mia"><span class="dot"></span>Nói mỉa &amp; Nghịch ngữ</button>
     <button class="topic-pill" type="button" role="tab" aria-selected="false" data-topic="ki-ao"><span class="dot"></span>Yếu tố kì ảo</button>
+    <button class="topic-pill" type="button" role="tab" aria-selected="false" data-topic="yttt-ytst"><span class="dot"></span>YTTT &amp; YTST</button>
   </div>
 
   <!-- Dynamic Content Container -->
@@ -1033,6 +1040,22 @@ html[data-theme="dark"] .brief-v strong{
   }
 
   function renderItemBox(opts){
+    if (!opts.detailHtml){
+      return `
+        <div class="item-box item-static" data-item-id="${esc(opts.id)}">
+          <div class="item-summary-static">
+            <div class="item-main">
+              <div class="item-title-row">
+                ${opts.icon ? `<span class="item-icon" aria-hidden="true">${opts.icon}</span>` : ""}
+                <span class="item-title">${opts.title}</span>
+                ${opts.subtitle ? `<span class="item-subtitle">${opts.subtitle}</span>` : ""}
+              </div>
+              ${opts.briefHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
     const isOpen = !!state.openIds[opts.id];
     return `
       <div class="item-box${isOpen ? " open" : ""}" data-item-id="${esc(opts.id)}">
@@ -1060,9 +1083,9 @@ html[data-theme="dark"] .brief-v strong{
           <h2 class="section-title">${title}</h2>
           <span class="section-chip">${chip}</span>
         </div>
-        <button class="toggle-all-btn" type="button" data-toggle-all="${esc(scopeIds.join(","))}" data-next-state="${allOpen ? "close" : "open"}">
+        ${scopeIds.length ? `<button class="toggle-all-btn" type="button" data-toggle-all="${esc(scopeIds.join(","))}" data-next-state="${allOpen ? "close" : "open"}">
           ${allOpen ? "Thu gọn chi tiết" : "Mở tất cả chi tiết"}
-        </button>
+        </button>` : ""}
       </div>
     `;
   }
@@ -1327,7 +1350,8 @@ html[data-theme="dark"] .brief-v strong{
         <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
-              <h3 class="card-title">Nói mỉa</h3>
+              <h3 class="card-title">1. Biện pháp tu từ Nói mỉa</h3>
+              <span class="card-tag">5 dấu hiệu cốt lõi</span>
             </div>
           </div>
           <div class="item-list">
@@ -1336,17 +1360,22 @@ html[data-theme="dark"] .brief-v strong{
               icon: "❝",
               title: "Nói mỉa",
               briefHtml: `
-                <p class="item-brief">Dùng từ ngữ <strong>khen ngợi, lịch sự, trang trọng/trung tính</strong> để chỉ điều đáng chê bai; đối lập giữa <strong>hiển ngôn</strong> và <strong>hàm ngôn</strong> dựa trên <strong>ngữ cảnh</strong>.</p>
-                <div class="compare-ex">VD: "hay ho", "đẹp mặt", "vĩ nhân", "cảm ơn ngài đã dạy quá lời..."</div>
+                <p class="item-brief">5 dấu hiệu: <strong>đánh giá tích cực nhưng ý chê bai</strong>; <strong>tình huống, điều kiện phi lí</strong>; <strong>lịch sự kết hợp nói quá</strong>; <strong>yếu tố nhại</strong>; <strong>bất ngờ thay đổi giọng điệu, cách kể</strong>.</p>
               `,
               detailHtml: `
                 <div class="detail-block">
-                  <span class="detail-label">Dấu hiệu</span>
-                  <p class="detail-text">Dùng từ ngữ <strong>khen ngợi, lịch sự, trang trọng/trung tính</strong> (<em>"hay ho", "đẹp mặt", "vĩ nhân", "cảm ơn ngài đã dạy quá lời..."</em>), nêu <strong>tình huống phi lý</strong> hoặc cố tình <strong>nhại giọng</strong> để chỉ điều đáng chê bai; <strong>đối lập giữa nghĩa bề mặt (hiển ngôn) và ý châm biếm ngầm (hàm ngôn)</strong> dựa trên <strong>ngữ cảnh</strong>.</p>
+                  <span class="detail-label">Dấu hiệu nhận biết (5 dấu hiệu cốt lõi)</span>
+                  <ol class="detail-list">
+                    <li><strong>Đánh giá tích cực nhưng ý chê bai</strong> (dùng lời khen, từ ngữ tích cực để nói về điều đáng chê).</li>
+                    <li><strong>Tình huống, điều kiện phi lí</strong> (đưa ra giả định hoặc hoàn cảnh vô lí, trái lẽ thường).</li>
+                    <li><strong>Sự kết hợp giữa lịch sự và nói quá</strong> (giọng điệu trang trọng, khách sáo quá mức kết hợp với phóng đại).</li>
+                    <li><strong>Yếu tố nhại</strong> (bắt chước, lặp lại giọng điệu hoặc cách nói của đối tượng để châm biếm).</li>
+                    <li><strong>Bất ngờ thay đổi giọng điệu, cách kể</strong> (đang trang trọng bỗng chuyển sang mỉa mai, hạ giọng hoặc đảo chiều đánh giá).</li>
+                  </ol>
                 </div>
                 <div class="detail-block">
                   <span class="detail-label nt">Tác dụng</span>
-                  <p class="detail-text">Bộc lộ thái độ <strong>mỉa mai, châm biếm, phê phán kín đáo nhưng sâu cay</strong>; tạo <strong>tiếng cười trào phúng</strong>, tăng sức biểu cảm.</p>
+                  <p class="detail-text">Bộc lộ thái độ <strong>mỉa mai, châm biếm, phê phán một cách kín đáo nhưng sâu cay</strong>; tạo <strong>tiếng cười trào phúng</strong>, <strong>tăng sức biểu cảm</strong> cho lời văn/câu nói.</p>
                 </div>
               `
             })}
@@ -1356,7 +1385,8 @@ html[data-theme="dark"] .brief-v strong{
         <article class="card">
           <div class="card-head">
             <div class="card-title-wrap">
-              <h3 class="card-title">Nghịch ngữ</h3>
+              <h3 class="card-title">2. Biện pháp tu từ Nghịch ngữ</h3>
+              <span class="card-tag">2 dấu hiệu cốt lõi</span>
             </div>
           </div>
           <div class="item-list">
@@ -1365,17 +1395,20 @@ html[data-theme="dark"] .brief-v strong{
               icon: "⇄",
               title: "Nghịch ngữ",
               briefHtml: `
-                <p class="item-brief"><strong>Kết hợp trực tiếp hai từ/cụm từ trái ngược, phi lý</strong> đặt cạnh nhau ngay trong một cụm từ/câu; <strong>nhận ra ngay</strong> không cần đối chiếu hoàn cảnh bên ngoài.</p>
-                <div class="compare-ex">VD: "hạnh phúc của một tang gia", "chết một cách bình tĩnh", "tiếng im lặng dữ dội"</div>
+                <p class="item-brief">2 dấu hiệu: <strong>kết hợp phi lí giữa các từ đối chọi trong một cụm từ</strong> và <strong>phần phụ chú khác thường</strong> mang nghĩa trái ngược.</p>
+                <div class="compare-ex">VD: "hạnh phúc của một tang gia", "tiếng im lặng dữ dội"...</div>
               `,
               detailHtml: `
                 <div class="detail-block">
-                  <span class="detail-label">Dấu hiệu</span>
-                  <p class="detail-text"><strong>Kết hợp trực tiếp hai từ/cụm từ trái ngược, phi lý</strong> đặt cạnh nhau ngay trong một cụm từ/câu (<em>"hạnh phúc của một tang gia", "chết một cách bình tĩnh", "tiếng im lặng dữ dội"...</em>). <strong>Nhận ra ngay</strong> không cần đối chiếu hoàn cảnh bên ngoài.</p>
+                  <span class="detail-label">Dấu hiệu nhận biết (2 dấu hiệu cốt lõi)</span>
+                  <ol class="detail-list">
+                    <li><strong>Kết hợp phi lí giữa các từ đối chọi trong một cụm từ</strong> (ví dụ: <em>"hạnh phúc của một tang gia"</em>, <em>"tiếng im lặng dữ dội"</em>...).</li>
+                    <li><strong>Phần phụ chú khác thường</strong> (thêm phần giải thích, chú thích đặt cạnh yếu tố chính nhưng mang nghĩa trái ngược, gây bất ngờ).</li>
+                  </ol>
                 </div>
                 <div class="detail-block">
                   <span class="detail-label nt">Tác dụng</span>
-                  <p class="detail-text">Tạo <strong>ấn tượng mạnh, bất ngờ về nhận thức</strong>; làm nổi bật <strong>bản chất trớ trêu, phi lý, mâu thuẫn</strong> của đối tượng/hiện thực; <strong>cô đọng ý nghĩa sâu sắc</strong> (châm biếm hoặc triết lý, gợi cảm xúc mạnh).</p>
+                  <p class="detail-text">Tạo <strong>ấn tượng mạnh, gây bất ngờ về mặt nhận thức</strong>; làm nổi bật <strong>bản chất trớ trêu, phi lí, mâu thuẫn</strong> của đối tượng/hiện thực; <strong>cô đọng ý nghĩa sâu sắc</strong>.</p>
                 </div>
               `
             })}
@@ -1388,7 +1421,7 @@ html[data-theme="dark"] .brief-v strong{
   }
 
   function renderKiAoTopic(){
-    const scopeIds = ["ka-nv", "ka-kgtg", "ka-ct", "ka-nt", "ka-nd"];
+    const scopeIds = ["ka-nd"];
 
     const signCard = `
       <article class="card">
@@ -1402,37 +1435,19 @@ html[data-theme="dark"] .brief-v strong{
             id: "ka-nv",
             icon: "1",
             title: "Nhân vật kì ảo",
-            briefHtml: `<p class="item-brief"><strong>Thần tiên, ma quỷ, yêu tinh, hồn ma hiển linh</strong>, nguồn gốc/năng lực siêu nhiên (hô mưa gọi gió, biến hóa...).</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label">Dấu hiệu</span>
-                <p class="detail-text"><strong>Thần tiên, ma quỷ, yêu tinh, hồn ma hiển linh</strong>, <strong>nguồn gốc/năng lực siêu nhiên</strong> (hô mưa gọi gió, biến hóa...).</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief"><strong>Thần tiên, ma quỷ, yêu tinh, hồn ma hiển linh</strong>, <strong>nguồn gốc/năng lực siêu nhiên</strong> (hô mưa gọi gió, biến hóa...).</p>`
           })}
           ${renderItemBox({
             id: "ka-kgtg",
             icon: "2",
             title: "Không gian – thời gian kì ảo",
-            briefHtml: `<p class="item-brief"><strong>Tương giao cõi trần – âm ti – thủy phủ – tiên giới</strong>; <strong>thời gian chênh lệch hoặc ngưng đọng</strong>.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label">Dấu hiệu</span>
-                <p class="detail-text"><strong>Tương giao cõi trần – âm ti – thủy phủ – tiên giới</strong>; <strong>thời gian chênh lệch hoặc ngưng đọng</strong>.</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief"><strong>Tương giao cõi trần – âm ti – thủy phủ – tiên giới</strong>; <strong>thời gian chênh lệch hoặc ngưng đọng</strong>.</p>`
           })}
           ${renderItemBox({
             id: "ka-ct",
             icon: "3",
             title: "Chi tiết / sự việc siêu nhiên",
-            briefHtml: `<p class="item-brief"><strong>Giấc mộng báo trước, phép thuật, hồi sinh, biến hóa hình dạng, vật thiêng...</strong> đan xen <strong>sự việc có thật</strong>.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label">Dấu hiệu</span>
-                <p class="detail-text"><strong>Giấc mộng báo trước, phép thuật, hồi sinh, biến hóa hình dạng, vật thiêng...</strong> đan xen <strong>sự việc có thật</strong> (<strong>địa danh, niên đại, nhân vật lịch sử</strong>).</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief"><strong>Giấc mộng báo trước, phép thuật, hồi sinh, biến hóa hình dạng, vật thiêng...</strong> đan xen <strong>sự việc có thật</strong> (<strong>địa danh, niên đại, nhân vật lịch sử</strong>).</p>`
           })}
         </div>
       </article>
@@ -1450,15 +1465,11 @@ html[data-theme="dark"] .brief-v strong{
             id: "ka-nt",
             icon: "NT",
             title: "Tác dụng (NT)",
-            briefHtml: `<p class="item-brief">Thể hiện <strong>đặc trưng của thể loại truyện truyền kì</strong>; tạo sự <strong>lôi cuốn, li kì, hấp dẫn, sinh động</strong>, <strong>kích thích trí tưởng tượng</strong> của người đọc.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label nt">Tác dụng (NT)</span>
-                <ul class="detail-list">
-                  <li>Thể hiện <strong>đặc trưng của thể loại truyện truyền kì</strong>.</li>
-                  <li>Tạo sự <strong>lôi cuốn, li kì, hấp dẫn, sinh động</strong> cho câu chuyện, <strong>kích thích trí tưởng tượng</strong> của người đọc.</li>
-                </ul>
-              </div>
+            briefHtml: `
+              <ul class="detail-list">
+                <li>Thể hiện <strong>đặc trưng của thể loại truyện truyền kì</strong>.</li>
+                <li>Tạo sự <strong>lôi cuốn, li kì, hấp dẫn, sinh động</strong> cho câu chuyện, <strong>kích thích trí tưởng tượng</strong> của người đọc.</li>
+              </ul>
             `
           })}
           ${renderItemBox({
@@ -1484,8 +1495,108 @@ html[data-theme="dark"] .brief-v strong{
       `<div class="cards-stack">${signCard}${effectCard}</div>`;
   }
 
+  function renderYtttYtstTopic(){
+    const scopeIds = ["yttt-card", "ytst-card"];
+
+    const content = `
+      <div class="cards-stack">
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h3 class="card-title">1. Yếu tố tượng trưng (YTTT)</h3>
+              <span class="card-tag">YTTT</span>
+            </div>
+          </div>
+          <div class="item-list">
+            ${renderItemBox({
+              id: "yttt-card",
+              icon: "◈",
+              title: "Yếu tố tượng trưng (YTTT)",
+              briefHtml: `
+                <p class="item-brief"><strong>Dấu hiệu:</strong> Dùng <strong>hình ảnh cụ thể, hữu hình</strong> để gợi mở <strong>ý niệm trừu tượng, cảm xúc sâu kín</strong> dựa trên mối liên hệ tương đồng ngầm.</p>
+                <div class="compare-ex">VD hình ảnh: "lá vàng rơi", "bến sông", "con đò", "vầng trăng khuyết"</div>
+              `,
+              detailHtml: `
+                <div class="detail-block">
+                  <span class="detail-label">Dấu hiệu nhận biết</span>
+                  <p class="detail-text">Sử dụng <strong>hình ảnh, sự vật cụ thể, hữu hình</strong> trong tự nhiên hoặc đời sống để <strong>gợi mở, biểu đạt những ý niệm trừu tượng, cảm xúc sâu kín hoặc quy luật nhân sinh</strong> (có <strong>mối liên hệ tương đồng ngầm</strong>, tạo lớp nghĩa <strong>đa tầng, hàm súc</strong>).</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label">Cách chỉ ra</span>
+                  <p class="detail-text"><strong>"[Trích hình ảnh]"</strong> – cho thấy hình ảnh <strong>"..."</strong> mang <strong>tính biểu tượng</strong> cho <strong>"..."</strong>.</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label warn">Ví dụ (chỉ trích hình ảnh)</span>
+                  <ul class="detail-list">
+                    <li><strong>"lá vàng rơi"</strong>, <strong>"bến sông"</strong>, <strong>"con đò"</strong> – mang tính biểu tượng cho <strong>sự tàn phai của thời gian, nỗi chia li, kiếp người trôi nổi</strong>.</li>
+                    <li><strong>"vầng trăng khuyết"</strong>, <strong>"ánh nắng cuối chiều"</strong> – mang tính biểu tượng cho <strong>sự dở dang, nỗi cô đơn hoặc nuối tiếc tuổi trẻ</strong>.</li>
+                  </ul>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label nt">Tác dụng — Nghệ thuật</span>
+                  <p class="detail-text">Giúp văn bản thêm <strong>sinh động</strong>, tăng <strong>sức gợi hình, gợi cảm và sức biểu đạt</strong>; tạo câu chữ <strong>giàu triết lí, đa tầng nghĩa, hàm súc</strong>, đánh thức suy ngẫm của người đọc.</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label nd">Tác dụng — Nội dung</span>
+                  <p class="detail-text">Mở ra <strong>chiều sâu tâm lí</strong> về (tâm trạng, cảm xúc nhân vật trữ tình) và gợi ra <strong>ý niệm trừu tượng</strong> về (quy luật đời sống, thân phận, lẽ sống...).</p>
+                </div>
+              `
+            })}
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h3 class="card-title">2. Yếu tố siêu thực (YTST)</h3>
+              <span class="card-tag">YTST</span>
+            </div>
+          </div>
+          <div class="item-list">
+            ${renderItemBox({
+              id: "ytst-card",
+              icon: "✧",
+              title: "Yếu tố siêu thực (YTST)",
+              briefHtml: `
+                <p class="item-brief"><strong>Dấu hiệu:</strong> Xuất hiện sự <strong>kết hợp hình ảnh kì lạ, phi logic</strong>, vượt ngoài quy luật thực tại theo <strong>dòng vô thức, giấc mơ, ảo giác</strong>.</p>
+                <div class="compare-ex">VD hình ảnh: "tiếng mưa tạo lời vu vơ", "bàn tay bằng khói", "dòng sông chảy ngược lên trời"</div>
+              `,
+              detailHtml: `
+                <div class="detail-block">
+                  <span class="detail-label">Dấu hiệu nhận biết</span>
+                  <p class="detail-text">Xuất hiện những <strong>kết hợp hình ảnh kì lạ, phi logic, vượt ngoài quy luật thông thường của thực tại</strong> (ghép nối sự vật, cảm giác, không gian không liên quan theo <strong>dòng vô thức, giấc mơ, ảo giác</strong>), tạo cảm giác <strong>lạ hóa, huyền bí, mộng ảo</strong>.</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label">Cách chỉ ra</span>
+                  <p class="detail-text"><strong>"[Trích hình ảnh]"</strong> – cho thấy sự <strong>kết hợp kì lạ, phi logic</strong> của ...</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label warn">Ví dụ (chỉ trích hình ảnh)</span>
+                  <ul class="detail-list">
+                    <li><strong>"tiếng mưa tạo lời vu vơ"</strong> – cho thấy sự kết hợp kì lạ giữa <strong>âm thanh tự nhiên (tiếng mưa)</strong> với <strong>lời nói vô định (lời vu vơ)</strong>.</li>
+                    <li><strong>"bàn tay bằng khói"</strong>, <strong>"dòng sông chảy ngược lên trời"</strong>, <strong>"đồng hồ tan chảy"</strong> – sự kết hợp <strong>phi logic, vượt ngoài quy luật vật lí thông thường</strong>, gợi không gian <strong>mộng ảo, vô thức</strong>.</li>
+                  </ul>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label nt">Tác dụng — Nghệ thuật</span>
+                  <p class="detail-text">Tạo <strong>tính đa tầng nghĩa, hàm súc</strong>; <strong>phá vỡ trật tự logic thông thường</strong>, <strong>kích thích liên tưởng tự do</strong>; gợi sự <strong>huyền bí, mộng ảo, ám ảnh</strong>.</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label nd">Tác dụng — Nội dung</span>
+                  <p class="detail-text">Phản ánh <strong>thế giới nội tâm phức tạp</strong>, những <strong>cảm giác/ám ảnh vô thức</strong> hoặc gửi gắm <strong>cảm quan riêng của tác giả</strong> về con người và cuộc đời.</p>
+                </div>
+              `
+            })}
+          </div>
+        </article>
+      </div>
+    `;
+
+    return renderSectionHead("Yếu tố tượng trưng (YTTT) & Yếu tố siêu thực (YTST)", "Trọng tâm 05", scopeIds) + content;
+  }
+
   function renderMoRongTab(){
-    const scopeIds = ["mr-tuongdong", "mr-khacbiet", "mr-nuatructiep", "mr-luande", "mr-luandiem", "mr-bangchung", "mr-nhanxet", "mr-danghia"];
+    const scopeIds = ["mr-khacbiet", "mr-nhanxet"];
 
     const ngonNguCard = `
       <article class="card">
@@ -1499,13 +1610,7 @@ html[data-theme="dark"] .brief-v strong{
             id: "mr-tuongdong",
             icon: "≈",
             title: "Tương đồng",
-            briefHtml: `<p class="item-brief">Cùng <strong>phản ánh hiện thực, bối cảnh đời sống</strong>, phục vụ <strong>chủ đề chung</strong>; thường chia sẻ <strong>chất liệu ngôn ngữ chung</strong>.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label">Tương đồng</span>
-                <p class="detail-text">Cùng <strong>phản ánh hiện thực, bối cảnh đời sống</strong>, phục vụ <strong>chủ đề chung</strong>; thường chia sẻ <strong>chất liệu ngôn ngữ chung</strong> (<strong>đời thường/khẩu ngữ</strong>, <strong>trào phúng/châm biếm</strong>, hoặc <strong>trữ tình</strong> tùy phong cách tác phẩm).</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief">Cùng <strong>phản ánh hiện thực, bối cảnh đời sống</strong>, phục vụ <strong>chủ đề chung</strong>; thường chia sẻ <strong>chất liệu ngôn ngữ chung</strong> (<strong>đời thường/khẩu ngữ</strong>, <strong>trào phúng/châm biếm</strong>, hoặc <strong>trữ tình</strong> tùy phong cách tác phẩm).</p>`
           })}
           ${renderItemBox({
             id: "mr-khacbiet",
@@ -1527,13 +1632,7 @@ html[data-theme="dark"] .brief-v strong{
             id: "mr-nuatructiep",
             icon: "✦",
             title: "Lưu ý thêm: Lời nửa trực tiếp",
-            briefHtml: `<p class="item-brief">Trong truyện hiện đại: <strong>lời người kể nhưng mang giọng điệu, suy nghĩ của nhân vật</strong> — giúp <strong>xóa nhòa ranh giới, thâm nhập sâu nội tâm</strong>.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label nd">Lời nửa trực tiếp</span>
-                <p class="detail-text"><strong>Lời nửa trực tiếp</strong> (truyện hiện đại: <strong>lời người kể nhưng mang giọng điệu, suy nghĩ của nhân vật</strong>) giúp <strong>xóa nhòa ranh giới, thâm nhập sâu nội tâm nhân vật</strong>.</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief"><strong>Lời nửa trực tiếp</strong> (truyện hiện đại: <strong>lời người kể nhưng mang giọng điệu, suy nghĩ của nhân vật</strong>) giúp <strong>xóa nhòa ranh giới, thâm nhập sâu nội tâm nhân vật</strong>.</p>`
           })}
         </div>
       </article>
@@ -1551,37 +1650,19 @@ html[data-theme="dark"] .brief-v strong{
             id: "mr-luande",
             icon: "LĐ",
             title: "Luận đề",
-            briefHtml: `<p class="item-brief"><strong>Vấn đề trung tâm bao trùm toàn văn bản</strong>; dấu hiệu ở <strong>nhan đề, mở đầu và câu chủ đề các đoạn</strong>.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label">Luận đề</span>
-                <p class="detail-text"><strong>Vấn đề trung tâm bao trùm toàn văn bản</strong>; dấu hiệu ở <strong>nhan đề, mở đầu và câu chủ đề các đoạn</strong>.</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief"><strong>Vấn đề trung tâm bao trùm toàn văn bản</strong>; dấu hiệu ở <strong>nhan đề, mở đầu và câu chủ đề các đoạn</strong>.</p>`
           })}
           ${renderItemBox({
             id: "mr-luandiem",
             icon: "1-2",
             title: "Hệ thống luận điểm",
-            briefHtml: `<p class="item-brief"><strong>Ý kiến/khía cạnh nhỏ</strong> triển khai trực tiếp luận đề; chia tách vấn đề thành <strong>tầng bậc rõ ràng, mạch lạc, logic</strong>.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label">Hệ thống luận điểm</span>
-                <p class="detail-text"><strong>Ý kiến/khía cạnh nhỏ</strong> triển khai trực tiếp luận đề; chia tách vấn đề thành <strong>tầng bậc rõ ràng, mạch lạc, logic</strong> (<strong>bản chất → vai trò/ý nghĩa → giải pháp/hành động</strong>).</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief"><strong>Ý kiến/khía cạnh nhỏ</strong> triển khai trực tiếp luận đề; chia tách vấn đề thành <strong>tầng bậc rõ ràng, mạch lạc, logic</strong> (<strong>bản chất → vai trò/ý nghĩa → giải pháp/hành động</strong>).</p>`
           })}
           ${renderItemBox({
             id: "mr-bangchung",
             icon: "✓",
             title: "Bằng chứng (dẫn chứng)",
-            briefHtml: `<p class="item-brief"><strong>Cơ sở thực tiễn xác thực, khách quan, đáng tin cậy</strong> chứng minh lí lẽ/luận điểm; biến vấn đề trừu tượng thành <strong>cụ thể, sinh động</strong>.</p>`,
-            detailHtml: `
-              <div class="detail-block">
-                <span class="detail-label nd">Bằng chứng (dẫn chứng)</span>
-                <p class="detail-text"><strong>Cơ sở thực tiễn xác thực, khách quan, đáng tin cậy</strong> chứng minh lí lẽ/luận điểm; biến vấn đề trừu tượng thành <strong>cụ thể, sinh động, gần gũi</strong>, <strong>tăng sức thuyết phục</strong>.</p>
-              </div>
-            `
+            briefHtml: `<p class="item-brief"><strong>Cơ sở thực tiễn xác thực, khách quan, đáng tin cậy</strong> chứng minh lí lẽ/luận điểm; biến vấn đề trừu tượng thành <strong>cụ thể, sinh động, gần gũi</strong>, <strong>tăng sức thuyết phục</strong>.</p>`
           })}
           ${renderItemBox({
             id: "mr-nhanxet",
@@ -1603,38 +1684,8 @@ html[data-theme="dark"] .brief-v strong{
       </article>
     `;
 
-    const daNghiaCard = `
-      <article class="card">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <h3 class="card-title">3. Lưu ý phân biệt: Lỗi câu mơ hồ vs Tính đa nghĩa</h3>
-          </div>
-        </div>
-        <div class="item-list">
-          ${renderItemBox({
-            id: "mr-danghia",
-            icon: "!",
-            title: "Lỗi câu mơ hồ vs Tính đa nghĩa",
-            briefHtml: `<p class="item-brief">Phân biệt <strong>lỗi câu mơ hồ</strong> (sơ suất diễn đạt) với <strong>tính đa nghĩa</strong> (dụng ý nghệ thuật).</p>`,
-            detailHtml: `
-              <div class="compare-grid">
-                <div class="compare-col">
-                  <div class="compare-col-title"><span class="badge-sai">Lỗi câu mơ hồ</span></div>
-                  <p><strong>Sơ suất diễn đạt</strong> trong <strong>văn bản thông thường/nghị luận</strong>.</p>
-                </div>
-                <div class="compare-col">
-                  <div class="compare-col-title"><span class="badge-dung">Tính đa nghĩa</span></div>
-                  <p><strong>Dụng ý nghệ thuật</strong> của nhà văn/nhà thơ nhằm <strong>gợi nhiều liên tưởng</strong>.</p>
-                </div>
-              </div>
-            `
-          })}
-        </div>
-      </article>
-    `;
-
     return renderSectionHead("V. Mở rộng: Ngôn ngữ trong truyện & Nghệ thuật lập luận", "Thẻ Mở rộng", scopeIds) +
-      `<div class="cards-stack">${ngonNguCard}${lapLuanCard}${daNghiaCard}</div>`;
+      `<div class="cards-stack">${ngonNguCard}${lapLuanCard}</div>`;
   }
 
   function renderKhacNhauTab(){
@@ -1678,9 +1729,9 @@ html[data-theme="dark"] .brief-v strong{
                     <td><strong>Kết hợp trực tiếp yếu tố trái nghĩa</strong> ngay trên bề mặt câu chữ.</td>
                   </tr>
                   <tr>
-                    <td>Hình thức</td>
-                    <td><strong>Lời khen, giọng lịch sự, nhại, điều kiện phi lý</strong>.</td>
-                    <td><strong>Ghép 2 khái niệm đối lập nhau</strong> (VD: "hạnh phúc" – "tang gia").</td>
+                    <td>Hình thức / Dấu hiệu</td>
+                    <td><strong>Đánh giá tích cực nhưng ý chê bai</strong>; <strong>tình huống, điều kiện phi lí</strong>; <strong>lịch sự kết hợp nói quá</strong>; <strong>yếu tố nhại</strong>; <strong>bất ngờ thay đổi giọng điệu, cách kể</strong>.</td>
+                    <td><strong>Kết hợp phi lí giữa các từ đối chọi trong một cụm từ</strong> (VD: "hạnh phúc của một tang gia", "tiếng im lặng dữ dội"...) hoặc <strong>phần phụ chú khác thường</strong>.</td>
                   </tr>
                   <tr>
                     <td>Mục đích</td>
@@ -1881,7 +1932,8 @@ html[data-theme="dark"] .brief-v strong{
       if (state.topic === "ngoi-ke") container.innerHTML = renderNgoiKeTopic();
       else if (state.topic === "loi-logic") container.innerHTML = renderLoiLogicTopic();
       else if (state.topic === "noi-mia") container.innerHTML = renderNoiMiaTopic();
-      else container.innerHTML = renderKiAoTopic();
+      else if (state.topic === "ki-ao") container.innerHTML = renderKiAoTopic();
+      else container.innerHTML = renderYtttYtstTopic();
     } else if (state.tab === "mo-rong"){
       container.innerHTML = renderMoRongTab();
     } else {
