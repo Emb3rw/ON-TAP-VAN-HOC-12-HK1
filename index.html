@@ -81,78 +81,54 @@ body::before{
   transition:width .12s linear;
 }
 
-/* ===== DAY / NIGHT SWITCH (fixed upper-left, matching Aurora theme) ===== */
+/* ===== DAY / NIGHT SWITCH (exact design from original app) ===== */
 .theme-switch{
-  position:fixed;
-  left:16px;
-  top:14px;
-  z-index:1000;
-  width:108px;
-  height:44px;
-  padding:0;
-  border:0;
-  border-radius:999px;
-  background:transparent;
-  box-shadow:0 7px 22px rgba(0,0,0,.24);
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+  position:fixed;left:14px;top:14px;z-index:1000;width:76px;height:34px;
+  padding:0;border:0!important;border-radius:999px!important;background:transparent!important;
+  box-shadow:0 4px 14px rgba(15,35,70,.18)!important;overflow:visible;
+  box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;
   transition:transform .2s ease;
 }
-.theme-switch:hover{transform:translateY(-1px) scale(1.025)}
+.theme-switch:hover{transform:translateY(-1px) scale(1.025)!important}
 .theme-track{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  width:100%;
-  height:100%;
-  padding:4px 8px;
-  border-radius:999px;
-  overflow:hidden;
-  border:2px solid rgba(95,190,255,.85);
-  background:linear-gradient(100deg,#8de8ff 0%,#d6f8ff 100%);
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  width:100%;height:100%;padding:3px 5px;border-radius:999px;overflow:hidden;box-sizing:border-box;
+  border:1.5px solid rgba(95,190,255,.85);
+  background:linear-gradient(100deg,#a9edff,#e4faff);
   box-shadow:inset 0 2px 7px rgba(255,255,255,.75),0 0 0 3px rgba(35,164,235,.12);
   transition:background .35s,border-color .35s;
 }
-.theme-sky,.theme-night{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:34px;
-  height:30px;
-  border-radius:50%;
-  transition:opacity .3s;
-}
+.theme-sky,.theme-night{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;transition:opacity .3s}
 .theme-sky{background:#12a9ed;color:#fff}
-.theme-sun{width:15px;height:15px;border-radius:50%;background:#fff35c;box-shadow:0 0 0 4px rgba(255,243,92,.2),0 0 10px #fff35c}
+.theme-sun{width:12px;height:12px;border-radius:50%;background:#fff35c;box-shadow:0 0 0 3px rgba(255,243,92,.18),0 0 8px #fff35c}
+.theme-cloud{position:absolute;right:-5px;top:0;font-size:9px;color:#fff;opacity:.9}
 .theme-night{background:#073f62;color:#d7f5ff}
-.theme-moon{font-size:20px;line-height:1;color:#dfff39;transform:rotate(-20deg)}
+.theme-moon{font-size:17px;line-height:1;color:#dfff39;transform:rotate(-25deg)}
+.theme-stars{position:absolute;right:-4px;top:1px;color:#e7f45b;font-size:7px}
 .theme-knob{
-  position:absolute;
-  left:4px;
-  top:4px;
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#fff,#eaf7ff);
-  color:#f0b900;
-  box-shadow:0 3px 8px rgba(0,42,83,.25);
-  transition:transform .36s cubic-bezier(.2,.8,.2,1),background .35s,color .35s;
+  position:absolute;left:5px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(145deg,#fff,#eaf7ff);
+  color:#f0b900;box-shadow:0 3px 8px rgba(0,42,83,.25);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),background .35s,color .35s;
 }
-.knob-sun,.knob-moon{position:absolute;font-size:17px;transition:opacity .2s,transform .3s}
+.knob-sun,.knob-moon{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;line-height:1;font-size:14px;transition:opacity .2s,transform .3s}
 .knob-moon{opacity:0;transform:rotate(-35deg) scale(.6)}
 html[data-theme="dark"] .theme-track{background:linear-gradient(100deg,#082c4a,#075078);border-color:#087db2}
-html[data-theme="dark"] .theme-sky{opacity:.52}
+html[data-theme="dark"] .theme-sky{opacity:.55}
 html[data-theme="dark"] .theme-night{opacity:1}
-html[data-theme="dark"] .theme-knob{transform:translateX(64px);background:linear-gradient(145deg,#e3f5ff,#8bcfff);color:#075078}
+html[data-theme="dark"] .theme-knob{transform:translateX(39px);background:linear-gradient(145deg,#e3f5ff,#8bcfff);color:#075078}
 html[data-theme="dark"] .knob-sun{opacity:0;transform:scale(.5)}
 html[data-theme="dark"] .knob-moon{opacity:1;transform:rotate(0) scale(1)}
+html[data-theme="light"] .theme-track{background:linear-gradient(100deg,#a9edff,#e4faff)}
 html[data-theme="light"] .theme-knob{transform:translateX(0)}
 html[data-theme="light"] .knob-sun{opacity:1}
 html[data-theme="light"] .knob-moon{opacity:0}
+@media(max-width:600px){
+  .theme-switch{left:10px;top:9px;width:70px;height:32px;transform:none}
+  .theme-switch:hover{transform:scale(1.02)!important}
+  .theme-knob{top:50%;margin-top:-12px;left:5px}
+  html[data-theme="dark"] .theme-knob{transform:translateX(33px)}
+}
 
 /* ===== LIGHT THEME OVERRIDES ===== */
 html[data-theme="light"]{
@@ -871,7 +847,6 @@ html[data-theme="light"] .detail-label.nd{color:#15803d}
   .compare-table th,.compare-table td{padding:8px 8px;font-size:.85rem}
 }
 @media(max-width:560px){
-  .theme-switch{left:10px;top:10px;transform:scale(.88);transform-origin:top left}
   main{padding:64px 13px 72px}
   .card{padding:15px;border-radius:16px}
   .main-tab{padding:8px 14px;font-size:.86rem}
@@ -905,12 +880,9 @@ html[data-theme="dark"] .brief-v strong{
 
 <button id="theme-toggle" class="theme-switch" type="button" aria-label="Chuyển giao diện Sáng / Tối" title="Chuyển chế độ Sáng / Tối">
   <span class="theme-track">
-    <span class="theme-sky"><span class="theme-sun"></span></span>
-    <span class="theme-night"><span class="theme-moon">☾</span></span>
-    <span class="theme-knob">
-      <span class="knob-sun">☀</span>
-      <span class="knob-moon">☾</span>
-    </span>
+    <span class="theme-sky"><span class="theme-sun"></span><span class="theme-cloud">☁</span></span>
+    <span class="theme-night"><span class="theme-moon">☾</span><span class="theme-stars">✦ · ✧</span></span>
+    <span class="theme-knob"><span class="knob-sun">☀</span><span class="knob-moon">☾</span></span>
   </span>
 </button>
 
